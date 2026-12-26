@@ -202,7 +202,7 @@ def head(title, depth, description=None, extra_css=""):
 <link rel="icon" href="{p}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Outfit:wght@300..700&family=Caveat:wght@500;600&display=swap">
 <link rel="stylesheet" href="{p}assets/css/style.css">{extra_css}
 </head>
 <body>
@@ -387,6 +387,32 @@ def recipe_card(r, depth):
 # --------------------------------------------------------------------------
 # Pages
 # --------------------------------------------------------------------------
+def hero_figure():
+    """The arched portrait of Grandma.
+
+    Uses the commissioned cartoon when it exists, and falls back to one of the
+    original recipe cards until then, so the layout never shows a broken image.
+    """
+    cartoon = os.path.join(ROOT, "assets", "img", "grandma-cartoon.png")
+    if os.path.exists(cartoon):
+        src = "assets/img/grandma-cartoon.png"
+        alt = ("Cartoon illustration of Grandma Betty in her kitchen, wearing "
+               "glasses and a full 1970s kitchen outfit, holding a recipe card "
+               "and a peanut butter cookie")
+        cap = "Grandma Betty, in her kitchen"
+    else:
+        pick = next((x for x in RECIPES if not x["unreadable"] and x["image"]), None)
+        src = "assets/photos/%s" % pick["image"]
+        alt = "One of Grandma Betty's original handwritten recipe cards"
+        cap = "One of the original cards"
+    return f"""<figure class="hero-figure">
+  <div class="hero-arch">
+    <img src="{src}" alt="{esc(alt)}" width="640" height="800" decoding="async">
+    <figcaption>{esc(cap)}</figcaption>
+  </div>
+</figure>"""
+
+
 def build_home():
     readable = [r for r in RECIPES if not r["unreadable"]]
     unread = [r for r in RECIPES if r["unreadable"]]
@@ -428,19 +454,24 @@ def build_home():
     body = f"""
 <section class="hero">
   <div class="wrap">
-    <p class="hero-eyebrow">{esc(SITE["family"])}</p>
-    <h1>{esc(SITE["title"])}</h1>
-    <span class="hero-title-alt">{esc(SITE["subtitle"])}</span>
-    {ornament()}
-    <p class="hero-tagline">{esc(SITE["tagline"])}</p>
-    <div class="hero-actions">
-      <a class="btn" href="recipes/index.html">Open the recipe box</a>
-      <a class="btn btn-ghost" href="about.html">Read the story</a>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">{esc(SITE["family"])}</p>
+        <h1>{esc(SITE["title"])}</h1>
+        <span class="hero-title-alt">{esc(SITE["subtitle"])}</span>
+        <p class="hero-tagline">{esc(SITE["tagline"])}</p>
+        <div class="hero-actions">
+          <a class="btn" href="recipes/index.html">Open the recipe box</a>
+          <a class="btn btn-ghost" href="about.html">Read the story</a>
+        </div>
+      </div>
+      {hero_figure()}
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<span class="scallop" aria-hidden="true"></span>
+<section class="section band-gold" style="padding-top:2.5rem">
   <div class="wrap">
     <div class="stats">
       <div class="stat"><span class="stat-num">{len(readable)}</span><span class="stat-label">Recipes transcribed</span></div>
@@ -463,7 +494,8 @@ def build_home():
   </div>
 </section>
 
-<section class="section" style="background:var(--paper-deep);border-block:1px solid var(--rule)">
+<span class="scallop scallop-avocado" aria-hidden="true"></span>
+<section class="section band-avocado">
   <div class="wrap">
     <div class="section-head">
       <h2>Browse by Category</h2>
@@ -472,6 +504,7 @@ def build_home():
     <div class="grid">{cat_cards}</div>
   </div>
 </section>
+<span class="scallop" aria-hidden="true"></span>
 
 <section class="section">
   <div class="wrap">
@@ -483,7 +516,7 @@ def build_home():
   </div>
 </section>
 
-<section class="section">
+<section class="section band-cream">
   <div class="wrap">
     <div class="feature-band">
       <h2>{len(unread)} cards are still waiting</h2>
