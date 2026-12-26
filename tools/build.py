@@ -154,6 +154,28 @@ def optimise_photos(recipes):
     print("  photos optimised: saved %.1f MB" % (saved / 1e6))
 
 
+def clean():
+    """Remove previously generated output so stale pages cannot linger.
+
+    Only paths this script owns are touched - the hand-written CSS, JS and
+    README are never deleted.
+    """
+    targets = [
+        os.path.join(ROOT, "recipes"),
+        os.path.join(ROOT, "data"),
+        os.path.join(ROOT, "assets", "photos"),
+        os.path.join(ROOT, "assets", "img"),
+    ]
+    for t in targets:
+        if os.path.isdir(t):
+            shutil.rmtree(t)
+    for name in ["index.html", "about.html", "transcribe.html", "404.html",
+                 "sitemap.xml"]:
+        p = os.path.join(ROOT, name)
+        if os.path.exists(p):
+            os.remove(p)
+
+
 # --------------------------------------------------------------------------
 # Shared chrome
 # --------------------------------------------------------------------------
@@ -864,6 +886,9 @@ def main():
     print("Betty's Bakery - building site")
     print("  recipes: %d (%d unreadable)" % (
         len(RECIPES), sum(1 for r in RECIPES if r["unreadable"])))
+
+    print("  clearing previous output...")
+    clean()
 
     print("  optimising photos...")
     optimise_photos(RECIPES)
