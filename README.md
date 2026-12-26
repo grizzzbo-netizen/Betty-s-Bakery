@@ -209,6 +209,17 @@ python3 -m playwright install chromium
 overflow, tap targets under 44px, body text under 15px, and cards that have
 stopped being square.
 
+**`tools/audit_site.py`** walks *every* page the site publishes — all 92 — at
+phone, tablet and desktop widths, looking for uncaught JavaScript errors, failed
+requests, broken images, sideways overflow, headings with nothing under them,
+and images without alt text. It then follows every category tab and checks the
+destination really shows recipes. 276 page loads in about two minutes.
+
+**`tools/test_interactions.py`** covers what a visitor actually does rather than
+what a page contains: swipe the category rail on a phone, search and see the
+list narrow, tap a card, open the original photo full size, tick and reset
+ingredients.
+
 **`tools/test_pwa.py`** checks the manifest against the installability criteria,
 confirms the service worker activates and caches the book, then **switches the
 network off and actually navigates** to the home page and a recipe. That last
