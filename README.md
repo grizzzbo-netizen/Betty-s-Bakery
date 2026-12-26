@@ -45,25 +45,23 @@ python3 -m http.server 8000
 
 ## Putting it on GitHub
 
-The repository is already initialised with a first commit. You just need to create
+The repository is already initialised with the full history. You just need to create
 the empty repo on GitHub and point this folder at it.
 
 ### 1. Create the repository
 
 Go to <https://github.com/new> and:
 
-- **Name:** `betty-cookbook` (or anything you like)
+- **Name:** `Betty-s-Bakery`
 - **Visibility:** Public — GitHub Pages needs a public repo on a free account
 - **Do not** tick "Add a README", ".gitignore" or a licence. The repo must be empty.
 - Click **Create repository**
 
 ### 2. Push this folder
 
-Copy the URL GitHub shows you, then run:
-
 ```bash
-cd betty-cookbook
-git remote add origin https://github.com/YOUR-USERNAME/betty-cookbook.git
+cd Betty-s-Bakery
+git remote add origin https://github.com/grizzzbo-netizen/Betty-s-Bakery.git
 git push -u origin main
 ```
 
@@ -76,18 +74,23 @@ pick this folder, then **Publish repository**.
 In the repository on GitHub:
 
 1. Go to **Settings → Pages**
-2. Under **Build and deployment → Source**, choose **GitHub Actions**
-3. That's it. The workflow in `.github/workflows/deploy.yml` runs on every push and
-   publishes the site.
+2. Under **Build and deployment → Source**, choose **Deploy from a branch**
+3. Set **Branch** to `main` and **Folder** to `/ (root)`, then click **Save**
 
-Your site will be live at:
+That is the whole setup. Every push to `main` republishes the site automatically —
+there is no build step to run, because the site is already plain HTML.
+
+The `.nojekyll` file in the repository tells GitHub Pages to skip Jekyll, so the
+files are served exactly as they sit in the repo.
+
+The site is live at:
 
 ```
-https://YOUR-USERNAME.github.io/betty-cookbook/
+https://grizzzbo-netizen.github.io/Betty-s-Bakery/
 ```
 
-It usually takes about a minute after the first push. You can watch the progress
-under the repository's **Actions** tab.
+The first publish takes a minute or two. You can watch it under the repository's
+**Actions** tab (the "pages build and deployment" workflow) or just reload the URL.
 
 ### Optional: a custom address
 
