@@ -457,21 +457,25 @@ def hero_figure():
     Uses the commissioned cartoon when it exists, and falls back to one of the
     original recipe cards until then, so the layout never shows a broken image.
     """
-    cartoon = os.path.join(ROOT, "assets", "img", "grandma-cartoon.png")
-    if os.path.exists(cartoon):
-        src = "assets/img/grandma-cartoon.png"
-        alt = ("Cartoon illustration of Grandma Betty in her kitchen, wearing "
-               "glasses and a full 1970s kitchen outfit, holding a recipe card "
-               "and a peanut butter cookie")
-        cap = "Grandma Betty, in her kitchen"
-    else:
+    src = alt = cap = None
+    for name in ("grandma-cartoon.jpg", "grandma-cartoon.png"):
+        if os.path.exists(os.path.join(ROOT, "assets", "img", name)):
+            src = "assets/img/" + name
+            alt = ("Cartoon illustration of Grandma Betty in her kitchen, wearing "
+                   "glasses and a 1970s house dress and apron, holding a handwritten "
+                   "recipe card in one hand and a peanut butter cookie in the other")
+            cap = "Grandma Betty, in her kitchen"
+            break
+
+    if src is None:
         pick = next((x for x in RECIPES if not x["unreadable"] and x["image"]), None)
         src = "assets/photos/%s" % pick["image"]
         alt = "One of Grandma Betty's original handwritten recipe cards"
         cap = "One of the original cards"
+
     return f"""<figure class="hero-figure">
   <div class="hero-arch">
-    <img src="{src}" alt="{esc(alt)}" width="640" height="800" decoding="async">
+    <img src="{src}" alt="{esc(alt)}" width="1100" height="812" decoding="async">
     <figcaption>{esc(cap)}</figcaption>
   </div>
 </figure>"""

@@ -220,7 +220,7 @@ h1, h2, h3, h4 {
 .hero-figure { position: relative; }
 .hero-arch {
   position: relative;
-  border-radius: 260px 260px var(--radius-lg) var(--radius-lg);
+  border-radius: 132px 132px var(--radius-lg) var(--radius-lg);
   background: linear-gradient(170deg, var(--gold-soft), var(--cream-warm) 60%, var(--avocado-soft));
   border: 3px solid var(--gold);
   box-shadow: var(--shadow-md);
@@ -230,12 +230,12 @@ h1, h2, h3, h4 {
 .hero-arch::before {
   content: ""; position: absolute; inset: 9px;
   border: 2px dashed rgba(196,135,26,.45);
-  border-radius: 252px 252px 14px 14px;
+  border-radius: 120px 120px 14px 14px;
   pointer-events: none; z-index: 2;
 }
 .hero-arch img {
-  width: 100%; border-radius: 250px 250px 10px 10px;
-  aspect-ratio: 4 / 5; object-fit: cover; object-position: center 22%;
+  width: 100%; height: auto;
+  border-radius: 112px 112px 10px 10px;
   background: var(--cream-deep);
 }
 .hero-arch figcaption {
