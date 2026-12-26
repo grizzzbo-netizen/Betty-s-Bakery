@@ -884,7 +884,8 @@ def main():
     # Report size
     total = 0
     for dirpath, _dirs, files in os.walk(ROOT):
-        if "tools" in dirpath.split(os.sep):
+        parts = dirpath.split(os.sep)
+        if "tools" in parts or ".git" in parts:
             continue
         for f in files:
             total += os.path.getsize(os.path.join(dirpath, f))
