@@ -238,6 +238,26 @@ transcribed. Nothing is reworded and the original card photo sits under every
 recipe. If a card is split wrongly, correct it in `data/recipes.json` by hand —
 an explicit `ingredients` list always wins over the split.
 
+**The app icon.** The picture on a phone home screen is the cartoon of Grandma
+Betty, not the small vector mark — at 180px a face is the most recognisable
+thing there is, and a detailed illustration would turn to mush in a browser tab.
+`tools/make_icons.py` builds every variant from
+`assets/img/app-icon-candidate.jpg`:
+
+| file | used for |
+| --- | --- |
+| `icon-192.png` | Android, Chrome, Edge home screens |
+| `icon-512.png` | the splash screen and high-density screens |
+| `icon-maskable-512.png` | Android's circular crop |
+| `apple-touch-icon.png` | iOS home screen |
+| `favicon-32.png` | the browser tab |
+
+The maskable variant is the one that needs care: Android crops it to a circle or
+squircle, so the artwork is scaled to the centre 80% safe zone on a surround
+sampled from the picture's own edges. Nothing of her is lost to the crop. The
+browser-tab favicon still comes from `assets/img/favicon.svg`, which stays crisp
+at any size.
+
 **The service worker.** `sw.js` is generated, not written by hand. Its version
 is a hash of everything it will serve, so a device drops its old cache exactly
 when the cookbook changes and not before. Card photographs are cached the first
