@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Story – Betty's Bakery</title>
+<meta name="description" content="The story behind Betty's Bakery, the family cookbook, and how the handwritten recipe cards became a website.">
+<meta name="theme-color" content="#f7f0e1">
+<meta property="og:title" content="The Story – Betty's Bakery">
+<meta property="og:description" content="The story behind Betty's Bakery, the family cookbook, and how the handwritten recipe cards became a website.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">Betty's Bakery</span>
+      <span class="brand-sub">A Family Cookbook</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="recipes/index.html">Recipes</a><a href="about.html" aria-current="page">The Story</a><a href="transcribe.html">Help Us Read</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="section">
+  <div class="narrow">
+    <div class="section-head">
+      <h1 style="font-size:clamp(2rem,5vw,3rem)">The Story Behind the Book</h1>
+      <p>How a box of handwritten cards became a website</p>
+    </div>
+
+    <div class="prose">
+      <p>Some families keep their history in photographs. Ours keeps it in
+         stained index cards, in the margins of newspapers, and on the backs of
+         envelopes &mdash; in Grandma Betty&rsquo;s handwriting.</p>
+
+      <p>For decades these recipes lived in a single Google Doc, typed up one card
+         at a time so they would not be lost. The cards themselves were scanned and
+         linked beside each transcription, so every recipe still carries the
+         handwriting it came from.</p>
+
+      <p>This site is the next step. It puts all <strong>69 transcribed
+         recipes</strong> and <strong>77 original cards</strong> in one
+         place that any of us can open from a phone in the middle of a grocery store,
+         or print out and take into the kitchen.</p>
+
+      <h2>What&rsquo;s in the box</h2>
+      <p>The collection runs from weeknight dinners to the desserts that showed up
+         at every reunion. A few of the recipes carry the name of whoever gave them
+         to the family:</p>
+      <ul>
+        <li><strong>Betty Crocker</strong></li><li><strong>Betty Workman</strong></li><li><strong>Diane</strong></li><li><strong>Elaine W.</strong></li><li><strong>From Betty Workman</strong></li><li><strong>From Laurie Flurer</strong></li><li><strong>Kathy Kickins</strong></li><li><strong>Mrs. Dale Y. Duke — Makes 1 large loaf</strong></li><li><strong>Mrs. Gladys W. Kay — Serves 6</strong></li>
+      </ul>
+      <p>Each one is a small record of who was in the kitchen, and who loved us
+         enough to write it down.</p>
+
+      <blockquote>
+        <p>A recipe is only half a thing until somebody cooks it.</p>
+      </blockquote>
+
+      <h2>How this was made</h2>
+      <p>The recipes were extracted from the original Google Doc,
+         &ldquo;Betty's Bakery – Family Cookbook&rdquo;, along with the scanned image of every
+         handwritten card. The site itself is plain HTML and CSS &mdash; no database,
+         no login, nothing to break &mdash; hosted free on GitHub Pages. The whole
+         thing is a folder of files that can be copied, backed up, or handed to
+         anyone.</p>
+
+      <h2>How to add a recipe</h2>
+      <ol>
+        <li>Add the recipe to the Google Doc, following the same two-column layout
+            (photo on the left, transcription on the right).</li>
+        <li>Re-run the extraction and build scripts, or send the new card to whoever
+            maintains the site.</li>
+        <li>Push the change to GitHub. The site updates itself within a minute.</li>
+      </ol>
+
+      <h2>8 cards still need a reader</h2>
+      <p>Some of the handwriting has faded past the point where it could be typed.
+         They are all collected on one page. If you recognise a hand, or can guess
+         at a word, that card is saved.</p>
+      <p><a class="btn" href="transcribe.html">See the cards we can&rsquo;t read</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark">Betty's Bakery</span>
+      <p>Preserving our family heritage, one recipe at a time.</p>
+    </div>
+    <div>
+      <h4>Browse</h4>
+      <ul>
+        <li><a href="recipes/index.html">All recipes</a></li>
+        <li><a href="recipes/index.html#cat=breads">Breads &amp; Rolls</a></li><li><a href="recipes/index.html#cat=cakes">Cakes</a></li><li><a href="recipes/index.html#cat=candy">Candy &amp; Confections</a></li><li><a href="recipes/index.html#cat=cookies">Cookies &amp; Bars</a></li><li><a href="recipes/index.html#cat=desserts">Desserts</a></li><li><a href="recipes/index.html#cat=mains">Main Dishes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>The Project</h4>
+      <ul>
+        <li><a href="about.html">The story behind the book</a></li>
+        <li><a href="transcribe.html">Help us read the last cards</a></li>
+        <li><a href="data/recipes.json">Recipe data (JSON)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; 2026 The Workman Family &middot; Made with love, and butter.</span>
+    <span>Transcribed from &ldquo;Betty's Bakery – Family Cookbook&rdquo;</span>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Recipe Box</title>
+<meta name="description" content="Browse every recipe in Betty's Bakery – cakes, cookies, candies, mains, soups, salads and the original handwritten cards.">
+<meta name="theme-color" content="#f7f0e1">
+<meta property="og:title" content="The Recipe Box">
+<meta property="og:description" content="Browse every recipe in Betty's Bakery – cakes, cookies, candies, mains, soups, salads and the original handwritten cards.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">Betty's Bakery</span>
+      <span class="brand-sub">A Family Cookbook</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a><a href="../recipes/index.html" aria-current="page">Recipes</a><a href="../about.html">The Story</a><a href="../transcribe.html">Help Us Read</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="section" style="padding-bottom:1rem">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:1.5rem">
+      <h1 style="font-size:clamp(2rem,4.5vw,2.9rem)">The Recipe Box</h1>
+      <p>69 transcribed recipes and 8 original cards, all in one place</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-row">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input id="search" type="search" placeholder="Search by name, ingredient or who gave it to us&hellip;"
+                 aria-label="Search recipes" autocomplete="off">
+        </div>
+        <span class="result-count" id="result-count">77 recipes</span>
+      </div>
+      <div class="chips" role="group" aria-label="Filter by category">
+        <button class="chip" data-cat="all" aria-pressed="true">All<span class="n">77</span></button><button class="chip" data-cat="candy" aria-pressed="false">Candy &amp; Confections<span class="n">7</span></button><button class="chip" data-cat="cookies" aria-pressed="false">Cookies &amp; Bars<span class="n">10</span></button><button class="chip" data-cat="desserts" aria-pressed="false">Desserts<span class="n">5</span></button><button class="chip" data-cat="cakes" aria-pressed="false">Cakes<span class="n">24</span></button><button class="chip" data-cat="mains" aria-pressed="false">Main Dishes<span class="n">7</span></button><button class="chip" data-cat="soups" aria-pressed="false">Soups<span class="n">3</span></button><button class="chip" data-cat="salads" aria-pressed="false">Salads &amp; Sides<span class="n">3</span></button><button class="chip" data-cat="snacks" aria-pressed="false">Snacks &amp; Dips<span class="n">7</span></button><button class="chip" data-cat="breads" aria-pressed="false">Breads &amp; Rolls<span class="n">3</span></button><button class="chip" data-cat="other" aria-pressed="false">Other Treasures<span class="n">8</span></button>
+      </div>
+    </div>
+
+    <div class="grid" id="recipe-grid"><a class="card" href="../recipes/1st-prize-cake.html"
+   data-category="cakes" data-search="1st prize cake 1 box lemon cake mix 4 eggs 1/4 cup oil 1 can mandarin oranges (with juice) frosting: 1 large container cool whip, 1 small pkg instant pudding mix cake ingredients and place in 3 greased and floured cake tins (or a cake pan). bake 35 minutes at 350°f. frost with cool whip and pudding mixture.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-035.jpg" alt="Original handwritten card for 1st Prize Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">1st Prize Cake</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/aloha-cake.html"
+   data-category="desserts" data-search="aloha cake cake: 1 yellow cake mix — make as directed and bake in greased sheet cake pan 20 minutes or until done. cool cake. cream cheese layer: in mixer, mix 2 large pkgs instant lemon pudding with 2 cups milk and 1 large softened cream cheese. spread cream cheese mixture over cooled cake. pineapple layer: cook 1 #2 can crushed pineapple (20 oz), 1 tbsp sugar, and 1 tbsp cornstarch until thick; cool. when cool, spread over cream cheese mixture. topping: spread 1 (9 oz) cool whip over cake. sprinkle top with coconut, nuts, and cherry pieces.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-030.jpg" alt="Original handwritten card for Aloha Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Aloha Cake</h3>
+    <span class="card-meta"><span>Desserts</span></span>
+    <div class="card-foot"><span>Desserts</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/apple-sauce-cake.html"
+   data-category="cakes" data-search="apple sauce cake 1 3/4 cups flour 1 tsp baking soda 1/4 tsp cloves 1/2 tsp nutmeg 1 tsp cinnamon 1/2 tsp salt 1 cup chopped nuts 1 cup raisins 1/2 cup butter 1 cup sugar sift all dry ingredients together. mix 1/4 cup dry ingredients with 1 cup chopped nuts and 1 cup raisins. cream together butter and sugar. add remaining ingredients.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-022.jpg" alt="Original handwritten card for Apple Sauce Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Apple Sauce Cake</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/apple-brown-sugar-cream-cake.html"
+   data-category="cakes" data-search="apple-brown sugar cream cake 1 package betty crocker supermoist apple cinnamon cake mix 1/4 cup chopped nuts spicy apple filling: 3 tbsp cornstarch, 1/2 cup sugar, 2/3 cup water, 1 1/2 cups applesauce, 1 tsp ground cinnamon, 1/2 cup raisins, 2 tbsp margarine or butter brown sugar whipped cream frosting: 1 1/2 cups chilled whipping cream, 1/2 cup packed brown sugar, 1 tsp vanilla heat oven to 350°f. grease and flour 2 round pans (8- or 9-inch). prepare and bake cake mix as directed on package. cool 10 minutes; remove from pans and cool completely. for filling, mix sugar and cornstarch in saucepan, stir in water, applesauce, and cinnamon; cook over medium heat stirring constantly until mixture thickens and boils. boil and stir 1 minute; stir in raisins and margarine, then cool. for frosting, beat chilled whipping cream, brown sugar, and vanilla in chilled bowl until stiff. fill layers with spicy apple filling, frost top and side with brown sugar whipped cream frosting, sprinkle with nuts, and refrigerate remaining cake. betty crocker ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-046.jpg" alt="Original handwritten card for Apple-Brown Sugar Cream Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Apple-Brown Sugar Cream Cake</h3>
+    <span class="card-meta"><span>Betty Crocker</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/applesauce-cake-double-batch-note.html"
+   data-category="cakes" data-search="applesauce cake (double batch note) 1/3 cup butter 1 cup sugar 1 3/4 cups flour 1/4 tsp salt 1 tsp baking soda cinnamon and nutmeg mix ingredients and bake at 350°f for 1 hour. frost with any kind of frosting.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-059.jpg" alt="Original handwritten card for Applesauce Cake (Double Batch Note)" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Applesauce Cake (Double Batch Note)</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/applesauce-spice-cookies.html"
+   data-category="cookies" data-search="applesauce spice cookies 2 cups sugar 2 eggs 1/2 cup shortening 2 cups applesauce 2 cups quick oats 1 tsp salt 2 tsp baking soda 2 tsp nutmeg 2 tsp cinnamon 3 1/2 cups flour 2 cups raisins 2 cups chocolate chips mix all ingredients together. drop by teaspoon on greased cookie sheet. bake at 350°f for 8 to 10 minutes or until done.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-025.jpg" alt="Original handwritten card for Applesauce Spice Cookies" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Applesauce Spice Cookies</h3>
+    <span class="card-meta"><span>Cookies &amp; Bars</span></span>
+    <div class="card-foot"><span>Cookies &amp; Bars</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/baked-pop-corn.html"
+   data-category="snacks" data-search="baked pop corn 4 quarts popped corn 2 cubes/sticks margarine 2 cups brown sugar 1/2 cup white corn syrup 1 tsp baking soda 1 tsp salt 1 tsp vanilla melt margarine in kettle, add brown sugar, corn syrup, and salt. stir constantly until mixture comes to a full boil. boil 5 minutes without stirring. remove from heat, add vanilla and soda, and stir thoroughly. pour over popcorn, spread on cookie sheet, and bake at 250°f for 1 hour, stirring every 15 minutes. store in airtight container.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-051.jpg" alt="Original handwritten card for Baked Pop Corn" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Baked Pop Corn</h3>
+    <span class="card-meta"><span>Snacks &amp; Dips</span></span>
+    <div class="card-foot"><span>Snacks &amp; Dips</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/banana-crunch-cake.html"
+   data-category="cakes" data-search="banana crunch cake 1/2 cup butter 1 pkg pillsbury coconut pecan or coconut almond frosting mix 1/2 cup rolled oats 4 eggs sour cream 2 large bananas 1 pkg pillsbury yellow cake mix preheat oven to 350°f. grease and flour 10-inch tube pan. melt butter in saucepan, stir in frosting mix and rolled oats until smooth. blend in cake mix, eggs, sour cream, and bananas; beat 2 minutes at medium speed. pour 1/3 of batter into pan and sprinkle with 1/3 of crumb mixture (1 cup). repeat twice with batter and crumbs, ending with crumb mixture. bake 50 to 60 minutes until toothpick inserted comes out clean. cool upright in pan 15 minutes. remove from pan and turn cake so crumb mixture is on top.  makes 10-inch tube cake">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-060.jpg" alt="Original handwritten card for Banana Crunch Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Banana Crunch Cake</h3>
+    <span class="card-meta"><span>Makes 10-inch tube cake</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/banana-nut-bread.html"
+   data-category="breads" data-search="banana nut bread 2 cups sugar 1 cube (1/2 cup) butter 4 eggs 2 cups flour 1 tsp baking soda 1 cup nuts 4 bananas 1 tsp vanilla cream sugar and butter until fluffy. add well-beaten eggs, mashed bananas, flour, soda, nuts, and vanilla; blend well. bake in greased 4x9-inch loaf tin at 350°f for about 50 minutes or until done. mrs. dale y. duke — makes 1 large loaf ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-063.jpg" alt="Original handwritten card for Banana Nut Bread" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Banana Nut Bread</h3>
+    <span class="card-meta"><span>Mrs. Dale Y. Duke — Makes 1 large loaf</span></span>
+    <div class="card-foot"><span>Breads &amp; Rolls</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/banana-nut-cake.html"
+   data-category="cakes" data-search="banana nut cake 1 1/2 cups sugar (or less) 1/2 cup butter 2 eggs 2 mashed bananas 2 cups nuts 2 cups flour 1 tsp baking soda additional nuts for topping pour into small pans (or loaf pans). bake at 325°f for about 40 to 45 minutes (or 1 hour depending on pan size).  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-001.jpg" alt="Original handwritten card for Banana Nut Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Banana Nut Cake</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/bavarian-chocolate.html"
+   data-category="desserts" data-search="bavarian chocolate crust: 1 cup flour, 1/2 cup butter cut in. put into greased 9x13 pan and bake at 350°f until browned. cool. cream cheese layer: 1/2 large cool whip, 1 cup powdered sugar, 8 oz cream cheese. mix and spread over pastry. pudding layer: 1 large (or 2 small) package instant chocolate pudding. spread over cream cheese mixture. topping: spread rest of cool whip on top. sprinkle with nuts and coconut if desired.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-003.jpg" alt="Original handwritten card for Bavarian Chocolate" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Bavarian Chocolate</h3>
+    <span class="card-meta"><span>Desserts</span></span>
+    <div class="card-foot"><span>Desserts</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/black-bottom-cupcakes-western-family-makes-24.html"
+   data-category="cakes" data-search="black bottom cupcakes (western family — makes 24) 8 oz pkg western family cream cheese 1 egg 1/2 cup granulated sugar 1/2 tsp salt 6 oz chocolate chips 1 pkg western family devil's food cake mix preheat oven to 350°f. combine cream cheese, egg, sugar, and salt until well blended; mix in chocolate chips and set aside. prepare cake mix according to package instructions. fill paper cupcake liners 1/2 full with cake batter. top with a heaping tablespoon of cream cheese mixture and sprinkle with additional granulated sugar. bake for 15 to 20 minutes.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-062.jpg" alt="Original handwritten card for Black Bottom Cupcakes (Western Family — Makes 24)" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Black Bottom Cupcakes (Western Family — Makes 24)</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/boiled-raisin-cake.html"
+   data-category="cakes" data-search="boiled raisin cake 1 cup margarine or shortening 1 cup water or coffee 2 cups sugar 1 tsp nutmeg 1 tsp cinnamon 1 tsp baking soda 1 package (2 cups) raisins 1 cup currants 1 tsp baking powder flour (start with about 3 cups, add slowly to make stiff) add margarine/shortening, water/coffee, sugar, spices, soda, raisins, and currants together; simmer 10 minutes. add baking powder and enough flour to make stiff (start with about 3 cups, add slowly). bake 1 hour at 350°f.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-017.jpg" alt="Original handwritten card for Boiled Raisin Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Boiled Raisin Cake</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/bootlegger-beans.html"
+   data-category="salads" data-search="bootlegger beans 3 strips bacon, diced 1 small chopped onion diced green pepper (optional) 1 large can pork &amp; beans packed in tomato sauce 1 tbsp brown sugar 2 tbsp vinegar 2 tbsp ketchup dice and fry the bacon. when half done, add the chopped onion (and optional green pepper). when the onion is slightly browned, pour off most of the grease and add the pork &amp; beans, brown sugar, vinegar, and ketchup. stir well and cover. let simmer for 30 minutes (the longer the better), or bake slowly at 300°f for a couple of hours. from betty workman ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-044.jpg" alt="Original handwritten card for Bootlegger Beans" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Bootlegger Beans</h3>
+    <span class="card-meta"><span>From Betty Workman</span></span>
+    <div class="card-foot"><span>Salads &amp; Sides</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/bread-sticks.html"
+   data-category="breads" data-search="bread sticks 1 cube (1/2 cup) butter garlic salt (to taste) sesame seeds parmesan cheese bread dough melt butter in bottom of rectangular cake pan. mix garlic salt with melted butter. cut loaf of bread sideways and roll into strips. lay in melted butter mixture in pan (about 15 pieces per row). cover and let rise for 2 hours. sprinkle bread with sesame seeds and parmesan cheese. bake 12 minutes at 375°f.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-007.jpg" alt="Original handwritten card for Bread Sticks" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Bread Sticks</h3>
+    <span class="card-meta"><span>Breads &amp; Rolls</span></span>
+    <div class="card-foot"><span>Breads &amp; Rolls</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/caramels.html"
+   data-category="candy" data-search="caramels 1 cup brown sugar 1 cup white corn syrup pinch of salt 1 cup butter 1 can sweetened condensed milk chopped walnuts combine sugars, white corn syrup, butter, canned milk, and salt in heavy pan. stir with wooden spoon while cooking to hard ball stage when tested in cup of cold water. pour into pan over chopped walnuts.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-015.jpg" alt="Original handwritten card for Caramels" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Caramels</h3>
+    <span class="card-meta"><span>Candy &amp; Confections</span></span>
+    <div class="card-foot"><span>Candy &amp; Confections</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/carrot-cake.html"
+   data-category="cakes" data-search="carrot cake 4 eggs 2 cups sugar 2 cups carrots 1 1/2 cups wesson oil 1/2 cup chopped nuts 1 tsp baking soda 2 tsp cinnamon 1 tsp salt 2 cups flour sift dry ingredients. fold into carrot mixture. pour into greased and floured 13x9&quot; cake pan. bake at 350°f for about 55 to 60 minutes. frost when cool. betty workman ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-010.jpg" alt="Original handwritten card for Carrot Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Carrot Cake</h3>
+    <span class="card-meta"><span>Betty Workman</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/carrot-cake-2.html"
+   data-category="cakes" data-search="carrot cake 4 eggs, creamed 2 cups sugar 2 cups grated carrots (about 4 carrots) 2 cups flour 1 tsp salt 1 1/2 cups wesson oil 1/2 cup chopped nuts 1 tsp baking soda 2 tsp cinnamon sift dry ingredients. combine with wet ingredients and fold together. bake at 350°f for 30 to 35 minutes (or up to 50 minutes until done).  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-027.jpg" alt="Original handwritten card for Carrot Cake (version 2)" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Carrot Cake (version 2)</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/carrot-pineapple-cake.html"
+   data-category="cakes" data-search="carrot pineapple cake 2 cups white sugar 1 1/2 cups cooking oil 1 1/2 cups brown sugar 3 eggs 1 can (10 oz) crushed pineapple with juice 3 cups sifted flour 2 tsp baking powder 3/4 tsp salt 2 cups grated raw carrots 1 cup chopped nuts 1 tsp cinnamon 2 tsp vanilla  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-002.jpg" alt="Original handwritten card for Carrot Pineapple Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Carrot Pineapple Cake</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/cheese-ball.html"
+   data-category="snacks" data-search="cheese ball 2 (8 oz) packages philly cream cheese 1 jar old english cheese spread 1 block roquefort/blue cheese 2 tbsp grated fresh onion 1 tsp worcestershire sauce 1 tsp lemon juice garlic to taste chopped nuts (can put nuts inside or roll outside) parsley (optional)  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-008.jpg" alt="Original handwritten card for Cheese Ball" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Cheese Ball</h3>
+    <span class="card-meta"><span>Snacks &amp; Dips</span></span>
+    <div class="card-foot"><span>Snacks &amp; Dips</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/cheeseball-shrimp.html"
+   data-category="snacks" data-search="cheeseball (shrimp) 2 (8 oz) boxes cream cheese 1 jar old english cheese spread 1 cup sharp cheddar cheese 1 tbsp miracle whip 1 tsp parsley flakes 1 small can shrimp garlic salt and onion salt to taste chopped walnuts combine ingredients, shape into a ball, and roll in walnuts.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-031.jpg" alt="Original handwritten card for Cheeseball (Shrimp)" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Cheeseball (Shrimp)</h3>
+    <span class="card-meta"><span>Snacks &amp; Dips</span></span>
+    <div class="card-foot"><span>Snacks &amp; Dips</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/cherry-cheesecake-bites.html"
+   data-category="desserts" data-search="cherry cheesecake bites vanilla wafers 3/4 cup sugar 2 eggs 1 tbsp lemon juice 1 (8 oz) package cream cheese cherry pie filling blend together sugar, eggs, lemon juice, and cream cheese, and spoon on top of vanilla wafers. bake 20 minutes at 350°f. spoon cherry filling on top.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-013.jpg" alt="Original handwritten card for Cherry Cheesecake Bites" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Cherry Cheesecake Bites</h3>
+    <span class="card-meta"><span>Desserts</span></span>
+    <div class="card-foot"><span>Desserts</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/chocolate-sheet-cake.html"
+   data-category="cakes" data-search="chocolate sheet cake 2 cups sugar 2 cups plus 2 tbsp flour 4 tbsp cocoa 1/2 cup buttermilk (or 1/2 cup milk + 1 tbsp vinegar) 1 tsp baking soda 1 tsp vanilla 1/2 cup margarine 1/2 cup shortening 2 eggs 1/2 tsp salt 1/2 cup plus 2 tbsp water combine shortening, margarine, cocoa, and water; bring to a boil. pour over flour and sugar mixture in a bowl and mix. dissolve baking soda in buttermilk; add with eggs, vanilla, and salt. beat 2 minutes (thin batter). pour into greased and floured 15x10 jelly roll pan. bake at 375°f for 20 minutes. elaine w. ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-057.jpg" alt="Original handwritten card for Chocolate Sheet Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Chocolate Sheet Cake</h3>
+    <span class="card-meta"><span>Elaine W.</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/clam-dip.html"
+   data-category="snacks" data-search="clam dip 1 large package cream cheese (softened) 1 tbsp chopped onions 1 tsp worcestershire sauce dash lemon juice 1 small can minced clams (with juice) 2 tbsp mayonnaise soften cheese and blend with other ingredients. blend in clam juice to desired thickness.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-018.jpg" alt="Original handwritten card for Clam Dip" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Clam Dip</h3>
+    <span class="card-meta"><span>Snacks &amp; Dips</span></span>
+    <div class="card-foot"><span>Snacks &amp; Dips</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/classic-roka-cheese-ball.html"
+   data-category="snacks" data-search="classic roka cheese ball 1 pkg (8 oz) philadelphia cream cheese, softened 1 jar (5 oz) kraft roka blue spread 1/2 tsp garlic powder 3/4 cup chopped planters pecans 1/4 cup dried cranberries mix first 3 ingredients until well blended. refrigerate 2 hours. shape into ball and coat with remaining ingredients. serve with ritz crackers.  makes 22 servings, 2 tbsp each">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-068.jpg" alt="Original handwritten card for Classic ROKA Cheese Ball" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Classic ROKA Cheese Ball</h3>
+    <span class="card-meta"><span>Makes 22 servings, 2 tbsp each</span></span>
+    <div class="card-foot"><span>Snacks &amp; Dips</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/connie-s-stuffed-hamburger-patties.html"
+   data-category="mains" data-search="connie's stuffed hamburger patties 1 lb hamburger 1 egg crushed crackers 1 shredded potato 1/2 onion, diced salt, pepper, and worcestershire sauce sliced cheese cream of mushroom soup + 1 can water mix hamburger with egg, crackers, shredded potato, onion, and seasonings. form one patty, place a slice of cheese on it, top with another patty, and seal the edges around the cheese. brown both sides, drain off grease, and pour the cream of mushroom soup mixed with 1 can of water over the top.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-043.jpg" alt="Original handwritten card for Connie's Stuffed Hamburger Patties" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Connie's Stuffed Hamburger Patties</h3>
+    <span class="card-meta"><span>Main Dishes</span></span>
+    <div class="card-foot"><span>Main Dishes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/corn-dog-batter.html"
+   data-category="mains" data-search="corn dog batter 1 cup cornmeal 1 cup flour 1/2 to 3/4 cup sugar 1 tsp salt 1 beaten egg mix dry ingredients and add egg. dry hot dogs, dip in batter, and deep fry at 375°f.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-004.jpg" alt="Original handwritten card for Corn Dog Batter" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Corn Dog Batter</h3>
+    <span class="card-meta"><span>Main Dishes</span></span>
+    <div class="card-foot"><span>Main Dishes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/date-chocolate-chip-cake.html"
+   data-category="cakes" data-search="date, chocolate chip cake step i: combine 1 cup chopped dates, 1 1/2 cups boiling water, and 1 tsp baking soda. step ii: mix well and add to date mixture: 1 cup sugar, 3/4 cup shortening, 2 eggs, and 1 tsp vanilla. step iii: sift together and add to date mixture: 1 1/2 cups plus 2 tbsp flour. pour in pan. top with 1/2 cup brown sugar, 1 cup chopped nuts, and 1/2 pkg chocolate chips. bake 40 minutes at 350°f.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-026.jpg" alt="Original handwritten card for Date, Chocolate Chip Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Date, Chocolate Chip Cake</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/easy-almond-treats.html"
+   data-category="cookies" data-search="easy almond treats 1/2 cup margarine 1/2 cup butter 1/2 cup sugar 12 whole graham crackers 1/2 to 1 cup slivered almonds bring margarine, butter, and sugar to a boil and boil 2 minutes. grease a jelly roll pan and layer 12 whole graham crackers (3 rows of 4). pour syrup over and sprinkle slivered almonds on top. bake at 300°f for 11 minutes. cut on lines.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-012.jpg" alt="Original handwritten card for Easy Almond Treats" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Easy Almond Treats</h3>
+    <span class="card-meta"><span>Cookies &amp; Bars</span></span>
+    <div class="card-foot"><span>Cookies &amp; Bars</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/english-toffee.html"
+   data-category="candy" data-search="english toffee 1 cup real butter 1 cup sugar 1 tbsp water 1/2 tsp salt 1/2 tsp vanilla 1 large milk chocolate bar 1/2 cup chopped nuts line a jelly roll pan with foil. combine butter, sugar, water, salt, and vanilla in a heavy saucepan. cook until mixture reaches the color of a brown paper sack (do not double batch). pour onto jelly roll pan and spread thin. when barely warm, spread melted milk chocolate bar on top and sprinkle with remaining chopped nuts. cool and crack with a hammer.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-054.jpg" alt="Original handwritten card for English Toffee" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">English Toffee</h3>
+    <span class="card-meta"><span>Candy &amp; Confections</span></span>
+    <div class="card-foot"><span>Candy &amp; Confections</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/famous-oatmeal-cookies.html"
+   data-category="cookies" data-search="famous oatmeal cookies 3/4 cup shortening 1 cup brown sugar 1/2 cup sugar 1 egg 1/4 cup water 1 tsp vanilla 1 cup flour 1 tsp salt 1/2 tsp baking soda 3 cups oats (uncooked) beat shortening, sugars, egg, water, and vanilla until creamy. add flour, salt, and soda; blend well. stir in oats. drop by spoonfuls onto greased sheet. bake at 350°f for 12 to 15 minutes. for variety, add nuts, raisins, chocolate chips, or coconut.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-023.jpg" alt="Original handwritten card for Famous Oatmeal Cookies" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Famous Oatmeal Cookies</h3>
+    <span class="card-meta"><span>Cookies &amp; Bars</span></span>
+    <div class="card-foot"><span>Cookies &amp; Bars</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/finger-bars.html"
+   data-category="cookies" data-search="finger bars 1 cup butter 2 cups brown sugar 2 eggs 2 tsp vanilla 2 1/2 cups flour 1/2 tsp salt 1 tsp baking soda 3 cups quick oatmeal 12 oz chocolate chips 15 oz eagle brand sweetened condensed milk 2 tbsp butter cream butter, sugar, eggs, and vanilla. sift and add flour, salt, and soda; stir in oatmeal. line bottom of pan with oatmeal mixture. melt chocolate chips with condensed milk and 2 tbsp butter.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-014.jpg" alt="Original handwritten card for Finger Bars" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Finger Bars</h3>
+    <span class="card-meta"><span>Cookies &amp; Bars</span></span>
+    <div class="card-foot"><span>Cookies &amp; Bars</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/fruit-cake.html"
+   data-category="cakes" data-search="fruit cake 2 cups margarine 2 lb sugar 1 tbsp instant coffee 2 cups molasses/water 2 tbsp cocoa 1 tsp cloves 1 tsp allspice 1 tsp cinnamon raisins flour salt &amp; baking soda (1 tsp) 6 eggs 3 tsp vanilla 8 oz chopped dates boil liquid/spice ingredients together to soften raisins; cool. add remaining ingredients. bake 1 hour or 1 hour 10 minutes.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-019.jpg" alt="Original handwritten card for Fruit Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Fruit Cake</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/fruit-cocktail-cake.html"
+   data-category="cakes" data-search="fruit cocktail cake 2 cups fruit cocktail 1 egg, well beaten 1 tsp vanilla 1 cup flour 1 tsp baking soda 1 cup sugar 1/2 tsp salt walnuts and brown sugar for topping mix fruit cocktail, egg, and vanilla. sift and add dry ingredients; blend well. pour into 13x9x2 pan. top with walnuts and brown sugar. bake 1 hour.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-009.jpg" alt="Original handwritten card for Fruit Cocktail Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Fruit Cocktail Cake</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/fruited-cheese-pinecone.html"
+   data-category="snacks" data-search="fruited cheese pinecone 8 oz pkg cream cheese 1 can (8 1/2 oz) crushed pineapple (drained) 8 oz shredded sharp cheddar cheese 1/4 cup chopped dried apricots 1 tsp chopped crystallized ginger 2 cups blanched whole almonds mix ingredients together. shape into a large pinecone on a wooden board. beginning at the narrow end, press almonds about 1/8 inch deep in overlapping rows with pointed ends extending at a slight angle until covered. garnish with pine sprigs.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-032.jpg" alt="Original handwritten card for Fruited Cheese Pinecone" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Fruited Cheese Pinecone</h3>
+    <span class="card-meta"><span>Snacks &amp; Dips</span></span>
+    <div class="card-foot"><span>Snacks &amp; Dips</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/hello-dollys.html"
+   data-category="cookies" data-search="hello dollys 1 cube/stick butter 2 cups graham cracker crumbs 1 pkg chocolate chips (optional: add butterscotch chips per carol madsen) 1 cup coconut 1 cup chopped nuts 1 can eagle brand sweetened condensed milk melt butter in 9x13&quot; pan. layer remaining ingredients on top in order listed. bake at 350°f for 20 minutes. cool and cut into bars.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-065.jpg" alt="Original handwritten card for Hello Dollys" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Hello Dollys</h3>
+    <span class="card-meta"><span>Cookies &amp; Bars</span></span>
+    <div class="card-foot"><span>Cookies &amp; Bars</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/hidden-valley-cool-creamy-cucumber-salad.html"
+   data-category="salads" data-search="hidden valley cool creamy cucumber salad 3 medium cucumbers, thinly sliced 1 medium red onion, thinly sliced 1 (2 oz) jar sliced pimientos, drained 1/2 cup prepared hidden valley ranch salad dressing (original flavor) 2 tbsp snipped chives 1 tsp dill weed combine cucumbers, onion slices, pimiento, chives, and dill in a medium-sized bowl. add salad dressing and toss. serve chilled on a bed of greens with additional chives on top.  makes 4–6 servings">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-069.jpg" alt="Original handwritten card for Hidden Valley Cool Creamy Cucumber Salad" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Hidden Valley Cool Creamy Cucumber Salad</h3>
+    <span class="card-meta"><span>Makes 4–6 servings</span></span>
+    <div class="card-foot"><span>Salads &amp; Sides</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/kaluah-cup-cakes.html"
+   data-category="cakes" data-search="kaluah cup cakes 1 yellow cake mix 1 small pkg instant chocolate pudding 1 cup vegetable oil 1/4 cup kahlua (check card) 3/4 cup water 4 eggs 1/4 cup vodka (optional) icing: 1/2 cup powdered sugar &amp; 1/4 cup kahlua (or sprinkle with powdered sugar) mix and bake at 350°f for 55 minutes (as a cake) or 18 minutes (for cupcakes). ice with powdered sugar and kahlua glaze, or sprinkle with powdered sugar.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-056.jpg" alt="Original handwritten card for Kaluah Cup Cakes" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Kaluah Cup Cakes</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/lasagna-american-beauty.html"
+   data-category="mains" data-search="lasagna (american beauty) american beauty lasagna noodles ragu jar sauce (chunky garden style) green pepper mushrooms italian seasoning (a pinch) 1 onion, diced browned hamburger (1 lb) lots of cheese: longhorn cheddar, monterey jack, mozzarella  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-011.jpg" alt="Original handwritten card for Lasagna (American Beauty)" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Lasagna (American Beauty)</h3>
+    <span class="card-meta"><span>Main Dishes</span></span>
+    <div class="card-foot"><span>Main Dishes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/lazy-daisy-oatmeal-cake.html"
+   data-category="cakes" data-search="lazy daisy oatmeal cake 1 1/4 cups boiling water 1 cup oats, uncooked 1/2 cup butter 1 cup brown sugar 1 cup white sugar 1 tsp vanilla 2 eggs 1 1/2 cups flour 1 tsp baking soda 1/2 tsp salt 3/4 tsp cinnamon 1/4 tsp nutmeg pour boiling water over oats; cover and let stand 20 minutes. beat butter until creamy; add sugars. blend in vanilla and eggs. stir in oats mixture. sift together flour, soda, salt, and spices; add to creamed mixture. bake at 350°f for 50–55 min in 9-inch square pan; top with 1/4 cup melted butter, 1/2 cup brown sugar, 3 tbsp light cream, 3/4 cup coconut, and 1/2 cup chopped nuts; broil until bubbly.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-028.jpg" alt="Original handwritten card for Lazy Daisy Oatmeal Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Lazy Daisy Oatmeal Cake</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/lemon-poppy-seed-cake.html"
+   data-category="cakes" data-search="lemon poppy seed cake 1 pkg lemon pudding cake mix 1 small pkg instant lemon pudding 1 cup water 1/2 cup oil 5 eggs 2 tbsp poppy seeds pan coating: margarine, 1/4 cup sugar, 1 1/2 tsp cinnamon mix cake mix, water, pudding, and 1/2 cup oil together, then add 5 eggs one at a time. add poppy seeds and stir well. before mixing, spread margarine in pan; mix 1/4 cup sugar and 1 1/2 tsp cinnamon together and sprinkle mixture in pan until well coated. pour batter on top. bake 1 hour at 350°f.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-006.jpg" alt="Original handwritten card for Lemon Poppy Seed Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Lemon Poppy Seed Cake</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/mandarin-salad.html"
+   data-category="salads" data-search="mandarin salad 1 head romaine lettuce avocado, sliced sliced fresh mushrooms 1/2 cup sliced almonds 1 can fried onions 1 can mandarin oranges dressing: 1/2 cup sugar, 1 tsp poppy seeds, 2 tsp dry mustard, 2 cups salad oil, red wine vinegar, 1 tsp instant onion flakes mix dressing ingredients (better if prepared night before serving). toss salad ingredients together with dressing.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-067.jpg" alt="Original handwritten card for Mandarin Salad" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Mandarin Salad</h3>
+    <span class="card-meta"><span>Salads &amp; Sides</span></span>
+    <div class="card-foot"><span>Salads &amp; Sides</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/oatmeal-cake.html"
+   data-category="cakes" data-search="oatmeal cake 1 1/4 cups boiling water 1 cup oats 1/2 cup butter 1 cup white sugar 1 cup brown sugar 2 eggs 1 1/3 cups flour 1 tsp baking powder 1/2 tsp baking soda 1/2 tsp cinnamon 1/2 cup nuts add oats to boiling water; let stand, do not cook. cream butter and sugars; add eggs. sift dry ingredients and add to mixture; blend. fold in oatmeal mixture, then add nuts. bake in greased loaf pan at 350°f for about 20 to 30 minutes.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-029.jpg" alt="Original handwritten card for Oatmeal Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Oatmeal Cake</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/oatmeal-cookies.html"
+   data-category="cookies" data-search="oatmeal cookies 1 pkg raisins (boiled in 2 cups water for 5 min) 2 cups sugar 1 cup melted shortening 1 tsp baking soda (stir into raisin mixture while hot) 4 beaten eggs 3 cups flour 1 1/2 tsp baking powder 1 tsp nutmeg 1 cup nuts 1 tsp salt 1 tsp vanilla 1 tsp cinnamon 2 cups oatmeal boil raisins in 2 cups of water for 5 minutes; stir in baking soda while hot and let cool. add 4 beaten eggs, sugar, melted shortening, flour, baking powder, spices, salt, vanilla, oatmeal, and nuts. drop by teaspoon and bake at 400°f for 9 minutes.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-020.jpg" alt="Original handwritten card for Oatmeal Cookies" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Oatmeal Cookies</h3>
+    <span class="card-meta"><span>Cookies &amp; Bars</span></span>
+    <div class="card-foot"><span>Cookies &amp; Bars</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/old-fashioned-oatmeal-cookies.html"
+   data-category="cookies" data-search="old fashioned oatmeal cookies 2 cups flour 1 tsp baking soda 1 tsp salt 1 1/2 tsp cinnamon 2 cups quick-cooking oatmeal 1 1/2 cups brown sugar (and white sugar — check card) 1 cup shortening 2 eggs 1/3 cup milk 1 tsp vanilla 1 cup raisins (and/or 1 cup chocolate chips, 3/4 cup chopped nuts) cream sugars and shortening. add eggs, milk, and vanilla. sift dry ingredients and add oatmeal. mix with shortening mixture and beat on medium speed of electric mixer until well blended. add raisins, chocolate chips, or nuts; mix well. drop by teaspoonful onto greased cookie sheet. bake at 375°f for 12 minutes or until golden brown.  makes 4 dozen">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-045.jpg" alt="Original handwritten card for Old Fashioned Oatmeal Cookies" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Old Fashioned Oatmeal Cookies</h3>
+    <span class="card-meta"><span>Makes 4 dozen</span></span>
+    <div class="card-foot"><span>Cookies &amp; Bars</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/old-fashioned-sugar-cookies.html"
+   data-category="cookies" data-search="old fashioned sugar cookies 1/2 tsp baking powder 1/2 tsp salt 1/2 tsp baking soda 3/4 cup sugar 3/4 cup shortening (cut in) 1 egg 2 tbsp milk 1 tsp vanilla ~2 cups flour mix dry ingredients and cut in shortening. whip egg, milk, and vanilla lightly and add to above. roll into balls, flatten with fork, and sprinkle with sugar. bake at 375°f for 8 minutes.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-036.jpg" alt="Original handwritten card for Old Fashioned Sugar Cookies" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Old Fashioned Sugar Cookies</h3>
+    <span class="card-meta"><span>Cookies &amp; Bars</span></span>
+    <div class="card-foot"><span>Cookies &amp; Bars</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/orange-rolls.html"
+   data-category="breads" data-search="orange rolls 1 1/4 cups buttermilk 2 eggs 5 to 6 cups flour, divided 1 stick (1/2 cup) margarine, softened 1/2 cup sugar 2 tsp baking powder 2 tsp salt yeast dissolved in warm water orange filling: 6 tbsp soft butter, 4 tbsp orange juice, 2 tsp grated orange peel, 3 cups confectioners' sugar beat filling ingredients until smooth. combine dissolved yeast, buttermilk, eggs, 2 1/2 cups flour, margarine, sugar, baking powder, and salt; beat until smooth. add remaining flour to make a moderately stiff dough; knead 10 minutes. divide dough in half. roll each portion into a 7-inch-wide rectangle. spread with a fourth of the orange filling, roll up jelly-roll style, and cut into 1-inch slices. place on greased baking sheet, repeat with remaining dough, cover, and let rise until double in bulk. bake at 375°f for 25 to 30 minutes. frost with remaining orange filling while still warm.  makes about 3 dozen">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-048.jpg" alt="Original handwritten card for Orange Rolls" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Orange Rolls</h3>
+    <span class="card-meta"><span>Makes about 3 dozen</span></span>
+    <div class="card-foot"><span>Breads &amp; Rolls</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/peanut-butter-cups.html"
+   data-category="candy" data-search="peanut butter cups 2 cups peanut butter 2 cups powdered sugar 1 lb chocolate (about 78 cups/pieces — check card) mix about equal parts of powdered sugar and peanut butter. knead until it does not stick to hands. cover bottom of cup with chocolate. drop in flattened peanut butter balls and cover the top with chocolate.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-049.jpg" alt="Original handwritten card for Peanut Butter Cups" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Peanut Butter Cups</h3>
+    <span class="card-meta"><span>Candy &amp; Confections</span></span>
+    <div class="card-foot"><span>Candy &amp; Confections</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/pinoche.html"
+   data-category="candy" data-search="pinoche 4 cups brown sugar (or note: 1 cup sweet'n low) 1/4 lb real butter 1 (13 oz) can evaporated milk 1/2 large jar (or 1 whole jar) marshmallow creme 1 pkg (6 oz) white chocolate chips 1 tsp vanilla nuts butter pan first. cook everything except chips, nuts, and vanilla to soft ball stage. mix chips and nuts together, then add to cooked mixture along with vanilla (it will set up quickly).  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-064.jpg" alt="Original handwritten card for Pinoche" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Pinoche</h3>
+    <span class="card-meta"><span>Candy &amp; Confections</span></span>
+    <div class="card-foot"><span>Candy &amp; Confections</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/popcorn-balls.html"
+   data-category="candy" data-search="popcorn balls 1 cup sugar 1/3 cup white karo syrup 1/4 cup butter 1/3 cup water 3/4 tsp salt 3/4 tsp vanilla mix all ingredients except vanilla. stir until sugar dissolves. continue cooking without stirring until syrup forms a brittle ball in cold water. add vanilla and stir only to mix vanilla. pour over popped corn.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-005.jpg" alt="Original handwritten card for Popcorn Balls" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Popcorn Balls</h3>
+    <span class="card-meta"><span>Candy &amp; Confections</span></span>
+    <div class="card-foot"><span>Candy &amp; Confections</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/pork-chop-onion-rice-bake.html"
+   data-category="mains" data-search="pork chop onion-rice bake 6 pork chops 2 tbsp lard 1 cup uncooked rice 1 envelope onion soup mix 1 (4 oz) can sliced mushrooms (drain and reserve liquid) 2 tbsp diced pimiento hot water brown chops in lard. spread rice in a cake pan. reserve 1 tbsp of seasonings from the soup mix and sprinkle the remaining seasonings and bits of onion over the rice. place drained mushrooms and pimiento over the rice. add hot water to the reserved mushroom liquid to total 3 cups and pour over the rice. arrange browned chops on top of the rice mixture and sprinkle with the reserved seasonings. cover tightly with foil and bake at 350°f until tender, 45 minutes to 1 hour. remove foil and continue cooking 10 minutes longer, or until any excess liquid evaporates.  serves 6">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-041.jpg" alt="Original handwritten card for Pork Chop Onion-Rice Bake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Pork Chop Onion-Rice Bake</h3>
+    <span class="card-meta"><span>Serves 6</span></span>
+    <div class="card-foot"><span>Main Dishes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/potato-soup.html"
+   data-category="soups" data-search="potato soup 1/2 cup chopped onion 1 cup chopped celery 1 cup chopped carrots 6–8 potatoes (diced) 2 bunches broccoli white sauce: 2 tbsp margarine, 2 tbsp flour, 4 cups milk boil vegetables in enough water to cover until tender. prepare white sauce and stir into vegetables, simmering until thickened.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-034.jpg" alt="Original handwritten card for Potato Soup" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Potato Soup</h3>
+    <span class="card-meta"><span>Soups</span></span>
+    <div class="card-foot"><span>Soups</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/potato-soup-2.html"
+   data-category="soups" data-search="potato soup 1/2 chopped onion 1 cup chopped celery 1 cup chopped carrots 2 cups sliced potatoes (note: 6–8 potatoes diced) 2 bunches broccoli white sauce: 2 tbsp margarine, 4 tbsp flour, milk, 3 cubes chicken bouillon, 1 can cheddar cheese soup, 1 tsp sugar, 1/2 tsp garlic, pepper to taste, shredded mild cheddar cheese boil the onion, celery, carrots, potatoes, and broccoli in enough water to cover. make a white sauce with the margarine and milk, boiling to thicken. pour the white sauce mixture into the soup with the water, chicken bouillon, cheddar cheese soup, seasonings, and shredded mild cheese.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-039.jpg" alt="Original handwritten card for Potato Soup (version 2)" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Potato Soup (version 2)</h3>
+    <span class="card-meta"><span>Soups</span></span>
+    <div class="card-foot"><span>Soups</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/pumpkin-sheet-cake.html"
+   data-category="cakes" data-search="pumpkin sheet cake 4 eggs 2 cups flour 1 2/3 cups sugar (check card) 2 tsp baking powder 1 cup oil 1 (16 oz) can pumpkin 1 tsp salt 1 tsp baking soda frosting: 3 oz cream cheese, 1/2 cup soft margarine, 1 tsp vanilla, 2 cups powdered sugar beat eggs, sugar, oil, and pumpkin until light and fluffy; mix in dry ingredients. spread batter into ungreased 15x10 sheet pan. bake at 350°f for 25 to 30 minutes. cool and frost. elaine w. ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-058.jpg" alt="Original handwritten card for Pumpkin Sheet Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Pumpkin Sheet Cake</h3>
+    <span class="card-meta"><span>Elaine W.</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/puppy-chow.html"
+   data-category="candy" data-search="puppy chow 1 stick butter 1 cup chocolate chips 1 cup peanut butter 2 cups powdered sugar 10 cups crispy/chex cereal melt butter, chocolate chips, and peanut butter over low heat. add cereal and mix well. shake with powdered sugar in a large bag.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-055.jpg" alt="Original handwritten card for Puppy Chow" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Puppy Chow</h3>
+    <span class="card-meta"><span>Candy &amp; Confections</span></span>
+    <div class="card-foot"><span>Candy &amp; Confections</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/raisin-filled-cookies.html"
+   data-category="cookies" data-search="raisin filled cookies dough: 1 cup sugar, 3/4 cup lard, 2 eggs, 2 tsp baking powder, milk, 3 cups flour, salt filling: 1 pkg raisins (ground), 1/2 cup water, 1/2 cup sugar, 1 tbsp flour cook filling ingredients together for a few minutes and let cool. prepare cookie dough and assemble filled cookies as desired.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-052.jpg" alt="Original handwritten card for Raisin Filled Cookies" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Raisin Filled Cookies</h3>
+    <span class="card-meta"><span>Cookies &amp; Bars</span></span>
+    <div class="card-foot"><span>Cookies &amp; Bars</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/raisin-oatmeal-cookies.html"
+   data-category="cookies" data-search="raisin oatmeal cookies 1 cup crisco (or 1/2 margarine, 1/2 crisco) 1 cup white sugar 1 cup brown sugar 1 tsp vanilla 1 tsp salt 1 tsp cinnamon 2 beaten eggs 1 1/2 cups flour 1 tsp baking soda 1 cup oats 1 cup raisins 1/2 cup nuts cream shortening and sugars; add eggs and vanilla and mix well. mix flour, cinnamon, soda, and salt together; add to creamed mixture. stir in oats, nuts, and raisins. bake at 350°f for about 10 minutes.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-037.jpg" alt="Original handwritten card for Raisin Oatmeal Cookies" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Raisin Oatmeal Cookies</h3>
+    <span class="card-meta"><span>Cookies &amp; Bars</span></span>
+    <div class="card-foot"><span>Cookies &amp; Bars</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/raw-apple-cake.html"
+   data-category="cakes" data-search="raw apple cake 1 cup sugar 1/2 cup shortening 1 egg 1 tsp cinnamon (plus 1 tsp for topping) 1 tsp baking soda 1/2 tsp salt 1/2 cup brown sugar (for topping) 2 cups finely chopped apples 1 1/2 cups flour 1/2 cup chopped nuts cream sugar and shortening until fluffy. add egg; beat well. stir flour, the first 1 tsp cinnamon, soda, and salt together. add to sugar mixture with the chopped apples until well blended. pour batter into greased and floured 9x12x2-inch pan. combine brown sugar, remaining cinnamon, and nuts; sprinkle over batter; bake at 350°f for 30 minutes.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-021.jpg" alt="Original handwritten card for Raw Apple Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Raw Apple Cake</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/real-good-dessert.html"
+   data-category="desserts" data-search="real good dessert 12 oz cool whip 8 oz cream cheese 1 cup sugar 1/2 cup butter 2 small packages instant vanilla pudding 1 or 2 packages oreos 3 1/2 cups milk mix all ingredients except oreos well. place in pan. crumb up oreos until quite small and put on top of mixture. can be frozen; thaw and serve. diane ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-016.jpg" alt="Original handwritten card for Real Good Dessert" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Real Good Dessert</h3>
+    <span class="card-meta"><span>Diane</span></span>
+    <div class="card-foot"><span>Desserts</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/remarkable-fudge.html"
+   data-category="candy" data-search="remarkable fudge 4 cups sugar 2 sticks (1 cup) butter 1 can (13 oz) evaporated milk (not sweetened condensed milk) 1 jar (7 oz) marshmallow creme 1 package (12 oz) semi-sweet chocolate morsels 1 tsp vanilla 1 cup broken walnuts butter sides of heavy 3-quart saucepan. combine sugar, butter, and milk in pan. cook over medium heat to softball stage (236°f), stirring frequently. remove from heat; add chocolate morsels, marshmallow creme, vanilla, and nuts. beat until chocolate is melted and blended. pour into a buttered 9x13-inch pan. score in squares while warm; cut when firm.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-050.jpg" alt="Original handwritten card for Remarkable Fudge" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Remarkable Fudge</h3>
+    <span class="card-meta"><span>Candy &amp; Confections</span></span>
+    <div class="card-foot"><span>Candy &amp; Confections</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/soda-cracker-torte.html"
+   data-category="desserts" data-search="soda cracker torte 3/4 cup fine soda cracker crumbs 1 tsp baking powder 3 egg whites 1 tsp vanilla 1/2 tsp salt 1 cup sugar 3/4 cup chopped nuts 1/2 pint heavy cream, whipped 2 tbsp confectioners' sugar combine cracker crumbs and baking powder. beat egg whites, vanilla, and salt until stiff; add 1 cup sugar gradually, beating thoroughly after each addition. fold crumb mixture and nuts into beaten egg whites. spread in buttered pie pan. bake at 350°f for 25 minutes or until light golden brown. cool. whip cream and confectioners' sugar until stiff; spread over top of torte. cover with foil; chill 8 hours or overnight. mrs. gladys w. kay — serves 6 ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-061.jpg" alt="Original handwritten card for Soda Cracker Torte" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Soda Cracker Torte</h3>
+    <span class="card-meta"><span>Mrs. Gladys W. Kay — Serves 6</span></span>
+    <div class="card-foot"><span>Desserts</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/taco-sauce.html"
+   data-category="snacks" data-search="taco sauce 8 qts peeled &amp; ground tomatoes 6–8 onions 4–6 green peppers jalapeno peppers vinegar &amp; garlic 1/4 cup salt 1 tsp sugar combine all ingredients and cook down; bottle and process. kathy kickins ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-066.jpg" alt="Original handwritten card for Taco Sauce" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Taco Sauce</h3>
+    <span class="card-meta"><span>Kathy Kickins</span></span>
+    <div class="card-foot"><span>Snacks &amp; Dips</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/taco-soup.html"
+   data-category="soups" data-search="taco soup 1 (28 oz) can crushed tomatoes 1 (24 oz) jar salsa 1 (4 oz) can diced green chilies 1 (28 oz) can kidney beans 1/2 packet taco seasoning 1 lb ground beef, browned (can substitute ground turkey) optional additions/toppings: can of corn, olives, tortilla chips, sour cream, cheese, lettuce, guacamole brown the beef, then add everything to a big pot and heat. let simmer at least 10 minutes. top with chips, sour cream, cheese, and lettuce (and optional corn, olives, or a drop of guacamole). from laurie flurer ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-038.jpg" alt="Original handwritten card for Taco Soup" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Taco Soup</h3>
+    <span class="card-meta"><span>From Laurie Flurer</span></span>
+    <div class="card-foot"><span>Soups</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/texas-lemon-cake.html"
+   data-category="cakes" data-search="texas lemon cake 1 pkg lemon jell-o dissolved in hot water (let cool) 1 pkg yellow cake mix 1 lemon's juice 4 eggs glaze: powdered sugar and 4 tbsp lemon juice mix cake mix, oil/liquid, lemon juice, and eggs well, then add cooled jell-o water. bake at 350°f for about 35 minutes. while cake is baking, mix powdered sugar and lemon juice for the glaze. pour glaze over top of cake as soon as it comes out of the oven.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-053.jpg" alt="Original handwritten card for Texas Lemon Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Texas Lemon Cake</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/texas-sheet-cake.html"
+   data-category="cakes" data-search="texas sheet cake 2 cups sugar 2 cups flour 2 tsp cinnamon 1 tbsp mayonnaise 2 cubes (1 cup) butter 1 cup water 1 tsp baking soda 2 eggs 1/2 cup sour cream or milk 1 tsp vanilla mix dry ingredients together. in saucepan, mix butter and water; boil and pour over dry ingredients. mix well. add soda, eggs, sour milk/cream, and vanilla. pour into cookie sheet. bake at 350°f for 30 minutes.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-024.jpg" alt="Original handwritten card for Texas Sheet Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Texas Sheet Cake</h3>
+    <span class="card-meta"><span>Cakes</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/three-in-one-meat-casserole.html"
+   data-category="mains" data-search="three-in-one meat casserole 1 lb ground meat 2 medium carrots, grated 2 small raw potatoes, grated 2 eggs 1/2 tsp salt 1/2 tsp onion salt 1 tbsp oil (for browning) 1 can cream of mushroom soup (or favorite soup) 1/2 can water mix meat, carrots, potatoes, eggs, salt, and onion salt together well. shape into balls or patties and brown in 1 tbsp oil. mix the can of mushroom soup with 1/2 can of water and pour over the meat. bake at 350°f for 1 hour (or 300°f for 1 1/2 hours).  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-042.jpg" alt="Original handwritten card for Three-in-One Meat Casserole" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Three-in-One Meat Casserole</h3>
+    <span class="card-meta"><span>Main Dishes</span></span>
+    <div class="card-foot"><span>Main Dishes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/tuna-lemon-loaf.html"
+   data-category="mains" data-search="tuna lemon loaf 3 or 4 thin lemon slices 2 cans (6 1/2 or 7 oz) tuna (drained and finely flaked, about 2 cups) 1 cup fine cracker crumbs 1/4 cup finely chopped onion 2 tbsp chopped pimiento 2 tbsp chopped parsley 1 can condensed cream of celery soup 1 tbsp lemon juice dash of pepper 3 slightly beaten egg yolks 3 stiffly beaten egg whites place lemon slices in a row in the bottom of a well-greased 8 1/2 x 4 1/2 x 2 1/2-inch loaf pan. thoroughly combine remaining ingredients except egg whites; fold in egg whites. spoon tuna mixture over lemon slices. bake at 350°f for 45 minutes or until center is firm. invert onto warm serving platter and garnish with parsley and lemon slices.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-033.jpg" alt="Original handwritten card for Tuna Lemon Loaf" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Tuna Lemon Loaf</h3>
+    <span class="card-meta"><span>Main Dishes</span></span>
+    <div class="card-foot"><span>Main Dishes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/tuna-lemon-loaf-2.html"
+   data-category="mains" data-search="tuna lemon loaf 3 or 4 thin lemon slices 2 cans tuna, drained and flaked 1 can condensed cream of celery soup 3 slightly beaten egg yolks 3 stiffly beaten egg whites 1 cup cracker crumbs 1/4 cup chopped onion 2 tbsp chopped pimiento 1 tbsp lemon juice dash of pepper 2 tbsp parsley place lemon slices in a row in the bottom of a well-greased 8 1/2 x 4 1/2 x 2 1/2 inch loaf pan. thoroughly combine the remaining ingredients except the egg whites. beat egg whites until stiff and fold them in. spoon the mixture over the lemon slices in the loaf pan. bake at 350°f for 45 minutes or until the center of the loaf is firm.  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-040.jpg" alt="Original handwritten card for Tuna Lemon Loaf (version 2)" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Tuna Lemon Loaf (version 2)</h3>
+    <span class="card-meta"><span>Main Dishes</span></span>
+    <div class="card-foot"><span>Main Dishes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/wheat-germ-carrot-cake.html"
+   data-category="cakes" data-search="wheat germ carrot cake 1/2 cup flour (check card for exact amount) 3/4 cup wheat germ 1 cup sugar 3/4 tsp baking soda 1/2 tsp baking powder 1/2 tsp salt 1 1/2 tsp cinnamon 1/4 tsp nutmeg 1/4 tsp ginger 1 can (8 1/4 oz) crushed pineapple, undrained 2 eggs, beaten 1/2 cup cooking oil 1 tsp vanilla 1 1/4 cups grated carrot 1/2 cup chopped nuts mix wheat germ, flour, sugar, soda, baking powder, salt, and spices in large bowl. add undrained pineapple, eggs, oil, and vanilla; mix well. stir in carrots and nuts. pour into greased and floured 9-inch ring mold. bake at 350°f for 40 to 45 minutes or until done. cool 10 to 15 minutes in pan, then remove and cool on rack. sprinkle with powdered sugar or top with orange icing.  serves 12 to 16">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-047.jpg" alt="Original handwritten card for Wheat Germ Carrot Cake" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">Wheat Germ Carrot Cake</h3>
+    <span class="card-meta"><span>Serves 12 to 16</span></span>
+    <div class="card-foot"><span>Cakes</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/unreadable-card-1.html"
+   data-category="other" data-search="hard to read  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-070.jpg" alt="Handwritten recipe card awaiting transcription" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">An unread card</h3>
+    <span class="tag tag-gold">Awaiting transcription</span>
+    <div class="card-foot"><span>Help us read it</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/unreadable-card-2.html"
+   data-category="other" data-search="hard to read  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-071.jpg" alt="Handwritten recipe card awaiting transcription" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">An unread card</h3>
+    <span class="tag tag-gold">Awaiting transcription</span>
+    <div class="card-foot"><span>Help us read it</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/unreadable-card-3.html"
+   data-category="other" data-search="hard to read  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-072.jpg" alt="Handwritten recipe card awaiting transcription" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">An unread card</h3>
+    <span class="tag tag-gold">Awaiting transcription</span>
+    <div class="card-foot"><span>Help us read it</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/unreadable-card-4.html"
+   data-category="other" data-search="hard to read  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-073.jpg" alt="Handwritten recipe card awaiting transcription" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">An unread card</h3>
+    <span class="tag tag-gold">Awaiting transcription</span>
+    <div class="card-foot"><span>Help us read it</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/unreadable-card-5.html"
+   data-category="other" data-search="hard to read  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-074.jpg" alt="Handwritten recipe card awaiting transcription" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">An unread card</h3>
+    <span class="tag tag-gold">Awaiting transcription</span>
+    <div class="card-foot"><span>Help us read it</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/unreadable-card-6.html"
+   data-category="other" data-search="hard to read  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-075.jpg" alt="Handwritten recipe card awaiting transcription" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">An unread card</h3>
+    <span class="tag tag-gold">Awaiting transcription</span>
+    <div class="card-foot"><span>Help us read it</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/unreadable-card-7.html"
+   data-category="other" data-search="hard to read  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-076.jpg" alt="Handwritten recipe card awaiting transcription" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">An unread card</h3>
+    <span class="tag tag-gold">Awaiting transcription</span>
+    <div class="card-foot"><span>Help us read it</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a><a class="card" href="../recipes/unreadable-card-8.html"
+   data-category="other" data-search="hard to read  ">
+  <div class="card-photo"><img src="../assets/photos/thumbs/recipe-077.jpg" alt="Handwritten recipe card awaiting transcription" loading="lazy" decoding="async"></div>
+  <div class="card-body">
+    <h3 class="card-title">An unread card</h3>
+    <span class="tag tag-gold">Awaiting transcription</span>
+    <div class="card-foot"><span>Help us read it</span><span class="arrow">&rarr;</span></div>
+  </div>
+</a></div>
+
+    <div class="empty" id="empty-state" hidden>
+      <div class="big">Nothing in the box matches that</div>
+      <p>Try a shorter word, or clear the filters to see everything.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark">Betty's Bakery</span>
+      <p>Preserving our family heritage, one recipe at a time.</p>
+    </div>
+    <div>
+      <h4>Browse</h4>
+      <ul>
+        <li><a href="../recipes/index.html">All recipes</a></li>
+        <li><a href="../recipes/index.html#cat=breads">Breads &amp; Rolls</a></li><li><a href="../recipes/index.html#cat=cakes">Cakes</a></li><li><a href="../recipes/index.html#cat=candy">Candy &amp; Confections</a></li><li><a href="../recipes/index.html#cat=cookies">Cookies &amp; Bars</a></li><li><a href="../recipes/index.html#cat=desserts">Desserts</a></li><li><a href="../recipes/index.html#cat=mains">Main Dishes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>The Project</h4>
+      <ul>
+        <li><a href="../about.html">The story behind the book</a></li>
+        <li><a href="../transcribe.html">Help us read the last cards</a></li>
+        <li><a href="../data/recipes.json">Recipe data (JSON)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; 2026 The Workman Family &middot; Made with love, and butter.</span>
+    <span>Transcribed from &ldquo;Betty's Bakery – Family Cookbook&rdquo;</span>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

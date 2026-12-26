@@ -1,0 +1,14 @@
+# Full-resolution originals of the recipe cards.
+# The web-optimised copies live in assets/photos/ and are committed.
+# The originals stay in the Google Doc, so there is no need to version them here.
+tools/photos/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
