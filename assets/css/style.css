@@ -47,7 +47,10 @@
    -------------------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Root size is set here rather than on body so every rem in the sheet scales
+   together. 17px on a phone keeps secondary text legible for older eyes. */
 html {
+  font-size: 17px;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   /* keep the sticky header from covering anchored content */
@@ -152,16 +155,17 @@ a, button, input, .chip, .tab, .polaroid { min-height: var(--tap); }
   position: absolute; inset: 0; z-index: -2;
   background-image: url("../img/kitchen-bg.jpg");
   background-size: cover;
-  background-position: center 42%;
+  background-position: center 45%;
   background-repeat: no-repeat;
 }
-/* keep the art bright and airy, and the text readable on top of it */
+/* The artwork is square and the hero is a wide band, so a cover crop only
+   ever shows a slice of it. Keep the overlay heavy enough that the text is
+   always readable, and let the kitchen glow through where there is no text. */
 .hero-art::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg,
-    rgba(247,240,225,.90) 0%,
-    rgba(247,240,225,.84) 42%,
-    rgba(247,240,225,.94) 78%,
+    rgba(247,240,225,.88) 0%,
+    rgba(247,240,225,.90) 55%,
     var(--paper) 100%);
 }
 .hero-grid {
@@ -244,6 +248,20 @@ a, button, input, .chip, .tab, .polaroid { min-height: var(--tap); }
 .btn-ghost { background: transparent; color: var(--terracotta); }
 .btn-ghost:hover { background: rgba(168,84,47,.08); color: var(--terracotta-d); }
 .btn-sm { padding: .6rem 1rem; font-size: .76rem; }
+
+/* Small inline action, e.g. "reset" beside a panel heading.
+   Kept at a full touch target while reading as quiet text. */
+.link-btn {
+  font-family: var(--body); font-size: .68rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-faint); background: none; border: 0;
+  cursor: pointer; padding: .6rem .7rem; margin: -.6rem -.7rem;
+  min-height: var(--tap); min-width: var(--tap);
+  border-radius: var(--radius);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: color .16s, background .16s;
+}
+.link-btn:hover { color: var(--terracotta); background: rgba(168,84,47,.07); }
 
 /* --------------------------------------------------------------------------
    Ornament & stats
@@ -345,7 +363,7 @@ a, button, input, .chip, .tab, .polaroid { min-height: var(--tap); }
   overflow: hidden;
 }
 .card-meta {
-  font-size: .76rem; color: var(--ink-faint);
+  font-size: .9rem; color: var(--ink-soft);
   display: flex; align-items: center; gap: .4rem; flex-wrap: wrap;
   line-height: 1.35;
 }
@@ -465,7 +483,12 @@ a, button, input, .chip, .tab, .polaroid { min-height: var(--tap); }
   color: var(--ink-faint); margin-bottom: .9rem; font-weight: 600;
   display: flex; flex-wrap: wrap; align-items: center; gap: .1rem;
 }
-.crumbs a { color: var(--ink-faint); text-decoration: none; padding: .2rem 0; }
+.crumbs a {
+  color: var(--ink-faint); text-decoration: none;
+  padding: .45rem .4rem; margin: -.45rem -.1rem;
+  display: inline-flex; align-items: center;
+  min-height: var(--tap);
+}
 .crumbs a:hover { color: var(--terracotta); }
 .crumbs .sep { margin: 0 .4rem; opacity: .5; }
 
@@ -499,10 +522,17 @@ a, button, input, .chip, .tab, .polaroid { min-height: var(--tap); }
 .ingredients { list-style: none; margin: 0; padding: 0; }
 .ingredients li {
   display: flex; gap: .7rem; align-items: flex-start;
-  padding: .55rem 0; border-bottom: 1px dotted var(--rule-soft);
+  border-bottom: 1px dotted var(--rule-soft);
   font-size: 1.02rem; line-height: 1.5;
 }
 .ingredients li:last-child { border-bottom: 0; }
+/* The whole row is the target, not the 22px box: a thumb in a kitchen
+   should not have to aim. */
+.ingredients label {
+  display: flex; gap: .7rem; align-items: flex-start;
+  flex: 1; min-height: 44px; padding: .55rem 0;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
 .ingredients input[type="checkbox"] {
   appearance: none; -webkit-appearance: none;
   flex: 0 0 auto; width: 22px; height: 22px; margin-top: .1rem;
@@ -709,7 +739,12 @@ a, button, input, .chip, .tab, .polaroid { min-height: var(--tap); }
 }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
 .site-footer li { margin-bottom: .15rem; }
-.site-footer a { color: var(--ink-soft); text-decoration: none; font-size: .95rem; display: inline-block; padding: .3rem 0; }
+.site-footer a {
+  color: var(--ink-soft); text-decoration: none; font-size: .95rem;
+  display: inline-flex; align-items: center;
+  padding: .45rem .5rem; margin-inline: -.5rem;
+  min-height: var(--tap);
+}
 .site-footer a:hover { color: var(--terracotta); }
 .footer-brand .brand-mark { font-size: 1.25rem; }
 .footer-brand p { color: var(--ink-faint); font-size: .9rem; font-style: italic; margin: .45rem 0 0; max-width: 34ch; }
@@ -723,6 +758,7 @@ a, button, input, .chip, .tab, .polaroid { min-height: var(--tap); }
    Small tablets and large phones  (560px+)
    -------------------------------------------------------------------------- */
 @media (min-width: 560px) {
+  html { font-size: 18px; }
   body { font-size: 18px; }
   .wrap, .narrow { width: min(100% - 3rem, var(--wrap)); }
   .narrow { width: min(100% - 3rem, 780px); }
@@ -759,6 +795,21 @@ a, button, input, .chip, .tab, .polaroid { min-height: var(--tap); }
   .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 2.5rem; }
   .hero-figure { max-width: none; }
   .hero h1 { font-size: clamp(2.8rem, 5.4vw, 4.2rem); }
+
+  /* Two columns now: solid paper behind the left-hand copy, and the kitchen
+     left visible on the right so Grandma reads as standing in it. */
+  .hero-art::after {
+    background:
+      linear-gradient(180deg,
+        rgba(247,240,225,.28) 0%,
+        rgba(247,240,225,.52) 62%,
+        var(--paper) 100%),
+      linear-gradient(102deg,
+        rgba(247,240,225,.96) 0%,
+        rgba(247,240,225,.92) 36%,
+        rgba(247,240,225,.64) 64%,
+        rgba(247,240,225,.80) 100%);
+  }
 
   .section { padding: 2.75rem 0; }
   .section-head { margin-bottom: 2rem; }

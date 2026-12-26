@@ -13,6 +13,7 @@ No third-party dependencies beyond Pillow (for photo optimisation).
 """
 
 import json
+import hashlib
 import os
 import re
 import shutil
@@ -706,6 +707,65 @@ def build_category(key):
                f'{label} from {SITE["title"]}, a family cookbook. {blurb}'))
 
 
+def split_ingredients(steps):
+    """Pull the ingredient lines off the front of the transcribed steps.
+
+    The Doc was transcribed as a flat run of lines per card, with the
+    quantities and the method in the same list. Cards are written
+    ingredients-first, so a leading run of lines that read like quantities
+    is lifted into the Ingredients checklist and the rest stays as Method.
+
+    Nothing is ever dropped or reworded: a line only moves between two
+    lists on the same page, and the original card photo sits underneath.
+
+    Returns (ingredients, method). If the card does not open with a run of
+    quantity lines, the text is left exactly as it was.
+    """
+    if not steps:
+        return [], []
+
+    # A line that opens with an amount: "2 cups flour", "1/2 tsp salt",
+    # "1 pkg lemon Jell-O", "a pinch of salt", "pinch of soda".
+    AMOUNT = re.compile(
+        r"""^\s*(?:
+              \d+\s*/\s*\d+                  # 1/2, 3/4
+            | \d+(?:\.\d+)?
+            | [¼½¾⅓⅔⅛⅜⅝⅞]
+            | (?:a|an|one|two|three|some|few|several)\b
+            | (?:pkg|package|box|can|jar|stick|cube|cubes|slice|slices|clove|cloves|
+               bunch|handful|pinch|dash|drops?|lb|lbs|oz|ounce|ounces|cup|cups|
+               tsp|tbsp|tablespoons?|teaspoons?|pint|quart|gallon|ml|litre|liter|gram|grams|kg)\b
+        )""",
+        re.IGNORECASE | re.VERBOSE,
+    )
+
+    def looks_like_amount(line):
+        text = line.strip()
+        if not text or len(text) > 90:
+            return False
+        # "2. Bake at 350 for 30 minutes" is a numbered step.
+        if re.match(r"^\d+\s*[.)]\s", text):
+            return False
+        # A sentence that ends in a full stop and runs on is prose, not a
+        # shopping-list line.
+        if text.endswith(".") and len(text.split()) > 9:
+            return False
+        return bool(AMOUNT.match(text))
+
+    cut = 0
+    for line in steps:
+        if not looks_like_amount(line):
+            break
+        cut += 1
+
+    # Only bother when we found a real run of them. A single line is more
+    # likely a heading or a step that happens to start with a number.
+    if cut < 2:
+        return [], list(steps)
+
+    return [s.strip() for s in steps[:cut]], [s.strip() for s in steps[cut:]]
+
+
 def build_recipe(r, idx):
     p = "../" * 1
     others = [x for x in RECIPES if not x["unreadable"]]
@@ -723,21 +783,34 @@ def build_recipe(r, idx):
          below &mdash; if you can make it out, you are the only person who can save it.</p>
     </div>"""
     else:
-        ing_items = "".join(
-            f'<li><input type="checkbox" id="ing{i}" aria-label="{esc(x)}">'
-            f'<span>{esc(x)}</span></li>'
-            for i, x in enumerate(r["ingredients"]))
-        ing_html = f"""
+        # Most cards were transcribed as one flat list of lines, with the
+        # quantities and the method together. Lift the leading quantity run
+        # into a real checklist so the "tick it off" feature works.
+        ings = list(r["ingredients"])
+        steps = list(r["steps"])
+        if not ings and steps:
+            ings, steps = split_ingredients(steps)
+
+        if ings:
+            ing_items = "".join(
+                f'<li><label for="ing{i}">'
+                f'<input type="checkbox" id="ing{i}">'
+                f'<span>{esc(x)}</span></label></li>'
+                for i, x in enumerate(ings))
+            ing_html = f"""
     <aside class="panel">
       <h2 class="panel-title">Ingredients <small>
-        <button class="btn btn-ghost btn-sm" id="reset-checks" type="button"
-                style="border:0;padding:0;letter-spacing:.1em">reset</button>
+        <button class="link-btn" id="reset-checks" type="button">reset</button>
       </small></h2>
       <ul class="ingredients" id="ingredient-list">{ing_items}</ul>
     </aside>"""
+        else:
+            # No separate ingredient list on this card: do not show an empty
+            # box with a heading and nothing under it.
+            ing_html = ""
 
-        if r["steps"]:
-            step_items = "".join(f"<li>{esc(s)}</li>" for s in r["steps"])
+        if steps:
+            step_items = "".join(f"<li>{esc(s)}</li>" for s in steps)
         else:
             step_items = ""
         steps_html = f"""
@@ -825,7 +898,7 @@ def build_recipe(r, idx):
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Original recipe card">
   <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
-  <img id="lightbox-img" src="" alt="">
+  <img id="lightbox-img" alt="">
   <p class="lightbox-caption" id="lightbox-caption"></p>
 </div>
 """
@@ -960,7 +1033,7 @@ def build_transcribe():
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Original recipe card">
   <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
-  <img id="lightbox-img" src="" alt="">
+  <img id="lightbox-img" alt="">
   <p class="lightbox-caption" id="lightbox-caption"></p>
 </div>
 """
@@ -1012,6 +1085,205 @@ def build_sitemap():
           + entries + "</urlset>\n")
 
 
+SW_TEMPLATE = r"""/* ==========================================================================
+   Betty's Bakery - service worker
+   GENERATED by tools/build.py - edit the template there, not this file.
+
+   Lets the family install the site to a home screen and keep using it with
+   no signal, which matters when you are standing in a grocery store or in
+   the middle of cooking.
+
+   Strategy per file type:
+     HTML pages      network first, cache as the offline fallback
+     CSS / JS        stale-while-revalidate, so updates land on the next visit
+     images, fonts   cache first, they never change under the same name
+
+   The whole cookbook is precached, so every recipe opens offline. Card
+   photographs are cached the first time you look at them.
+   ========================================================================== */
+
+const VERSION = 'betty-%(version)s';
+const CACHE = `betty-bakery-${VERSION}`;
+
+/* The shell plus every page of the cookbook. */
+const SHELL = %(shell)s;
+
+const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE)
+      // Individual requests, not addAll: one missing file must not abort
+      // the whole install and leave the site without a worker.
+      .then((cache) => Promise.all(
+        SHELL.map((url) => cache.add(url).catch(() => null))
+      ))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((k) => k !== CACHE && k.startsWith('betty-bakery-'))
+            .map((k) => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+function isFont(url) {
+  return FONT_HOSTS.includes(url.hostname);
+}
+
+function isPage(request) {
+  return request.mode === 'navigate' ||
+         (request.destination === '' &&
+          (request.headers.get('accept') || '').includes('text/html'));
+}
+
+function isShellAsset(url) {
+  return /\.(css|js|webmanifest)$/.test(url.pathname) || url.pathname.endsWith('/');
+}
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+
+  /* --- cross-origin: only the web fonts, everything else goes straight out */
+  if (url.origin !== self.location.origin) {
+    if (!isFont(url)) return;
+    event.respondWith(
+      caches.open(CACHE).then(async (cache) => {
+        const hit = await cache.match(request);
+        if (hit) return hit;
+        try {
+          const res = await fetch(request);
+          if (res && (res.ok || res.type === 'opaque')) cache.put(request, res.clone());
+          return res;
+        } catch (err) {
+          return hit || Response.error();
+        }
+      })
+    );
+    return;
+  }
+
+  /* --- HTML pages: network first so edits show up straight away */
+  if (isPage(request)) {
+    event.respondWith(
+      (async () => {
+        try {
+          const res = await fetch(request);
+          const cache = await caches.open(CACHE);
+          cache.put(request, res.clone());
+          return res;
+        } catch (err) {
+          const cache = await caches.open(CACHE);
+          const hit = await cache.match(request);
+          if (hit) return hit;
+          // A page we have never seen: fall back to the recipe box rather
+          // than showing an error, so the family can still find something.
+          const box = await cache.match('./recipes/index.html');
+          if (box) return box;
+          return new Response(
+            '<!doctype html><meta charset="utf-8">' +
+            '<title>Offline</title>' +
+            '<body style="font-family:Georgia,serif;background:#f7f0e1;' +
+            'color:#2f2620;padding:3rem;text-align:center">' +
+            '<h1>You are offline</h1>' +
+            '<p>Reconnect once and the whole cookbook will be saved on this device.</p>' +
+            '</body>',
+            { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+          );
+        }
+      })()
+    );
+    return;
+  }
+
+  /* --- CSS / JS: serve from cache instantly, refresh it in the background */
+  if (isShellAsset(url)) {
+    event.respondWith(
+      caches.open(CACHE).then(async (cache) => {
+        const hit = await cache.match(request);
+        const network = fetch(request).then((res) => {
+          if (res && res.ok) cache.put(request, res.clone());
+          return res;
+        }).catch(() => hit);
+        return hit || network;
+      })
+    );
+    return;
+  }
+
+  /* --- images and everything else: cache first */
+  event.respondWith(
+    caches.open(CACHE).then(async (cache) => {
+      const hit = await cache.match(request);
+      if (hit) return hit;
+      try {
+        const res = await fetch(request);
+        if (res && res.ok) cache.put(request, res.clone());
+        return res;
+      } catch (err) {
+        return hit || Response.error();
+      }
+    })
+  );
+});
+
+/* Let the page tell the worker to skip waiting, so an update applies
+   without the family having to close and reopen the app. */
+self.addEventListener('message', (event) => {
+  if (event.data === 'skip-waiting') self.skipWaiting();
+});
+"""
+
+
+def build_service_worker():
+    """Write sw.js with every page of the cookbook in the precache list.
+
+    The version is a hash of the built output, so a device only drops its
+    cache when something actually changed.
+    """
+    pages = ["", "recipes/index.html", "about.html", "transcribe.html"]
+    pages += ["recipes/%s.html" % CAT_SLUGS[c] for c in ordered_cats(cat_counts_map())]
+    pages += ["recipes/%s.html" % r["slug"] for r in RECIPES]
+
+    shell = ["./" + p if p else "./" for p in pages]
+    shell += [
+        "./assets/css/style.css",
+        "./assets/js/site.js",
+        "./manifest.webmanifest",
+        "./data/recipes.json",
+        "./assets/img/favicon.svg",
+        "./assets/img/icon-192.png",
+        "./assets/img/icon-512.png",
+        "./assets/img/apple-touch-icon.png",
+        "./assets/img/grandma-cartoon.jpg",
+        "./assets/img/kitchen-bg.jpg",
+    ]
+
+    # Version = hash of everything the worker will serve, so it changes
+    # exactly when the content does.
+    h = hashlib.sha256()
+    for rel in shell:
+        p = os.path.join(ROOT, rel.lstrip("./"))
+        if os.path.isfile(p):
+            with open(p, "rb") as f:
+                h.update(f.read())
+    version = h.hexdigest()[:10]
+
+    listing = "[\n" + "".join("  '%s',\n" % s for s in shell) + "]"
+    write(os.path.join(ROOT, "sw.js"),
+          SW_TEMPLATE % {"version": version, "shell": listing})
+    print("  service worker: %d pages precached, version %s" % (len(shell), version))
+
+
 def build_favicon():
     svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="10" fill="#f7f0e1"/>
@@ -1059,6 +1331,7 @@ def main():
     build_sitemap()
     build_favicon()
     build_static()
+    build_service_worker()
 
     # Report size
     total = 0
