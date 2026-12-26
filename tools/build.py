@@ -811,12 +811,23 @@ def build_recipe(r, idx):
 
         if steps:
             step_items = "".join(f"<li>{esc(s)}</li>" for s in steps)
-        else:
-            step_items = ""
-        steps_html = f"""
+            steps_html = f"""
     <div class="panel">
       <h2 class="panel-title">Method</h2>
       <ol class="steps">{step_items}</ol>
+      {notes_html(r)}
+    </div>"""
+        else:
+            # Three cards came out of the transcription as ingredients only.
+            # Say so plainly and point at the card rather than leaving a
+            # Method heading with an empty list under it.
+            steps_html = f"""
+    <div class="panel">
+      <h2 class="panel-title">Method</h2>
+      <p class="muted">Only the ingredients were captured from this card. The
+         method is written on the original card below &mdash; click it to read
+         it full size, or use <a href="../transcribe.html">Help us read</a> to
+         type it up.</p>
       {notes_html(r)}
     </div>"""
 

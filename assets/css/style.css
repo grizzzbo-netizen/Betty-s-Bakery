@@ -57,6 +57,12 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* The browser's own [hidden] rule is weaker than any display rule we write,
+   so .card { display: flex } would silently un-hide every filtered card.
+   This restores it. site.js hides cards, the empty state and the grid with
+   the hidden attribute, so search and filtering depend on this. */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   font-family: var(--body);

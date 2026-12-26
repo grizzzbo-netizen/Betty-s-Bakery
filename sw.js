@@ -15,7 +15,7 @@
    photographs are cached the first time you look at them.
    ========================================================================== */
 
-const VERSION = 'betty-0a3e9763db';
+const VERSION = 'betty-2df93e5047';
 const CACHE = `betty-bakery-${VERSION}`;
 
 /* The shell plus every page of the cookbook. */
