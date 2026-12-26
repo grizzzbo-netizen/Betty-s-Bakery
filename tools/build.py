@@ -37,7 +37,7 @@ SITE = {
     "family":      "The Workman Family",
     "year":        str(date.today().year),
     "source_doc":  "Betty's Bakery \u2013 Family Cookbook",
-    "url":         "",   # e.g. "https://username.github.io/betty-cookbook"
+    "url":         "https://grizzzbo-netizen.github.io/Betty-s-Bakery",
 }
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
