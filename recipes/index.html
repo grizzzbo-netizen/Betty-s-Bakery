@@ -32,28 +32,29 @@
 
 <section class="section" style="padding-bottom:1rem">
   <div class="wrap">
-    <div class="section-head" style="margin-bottom:1.5rem">
-      <h1 style="font-size:clamp(2rem,4.5vw,2.9rem)">The Recipe Box</h1>
+    <p class="crumbs"><a href="../index.html">Home</a><span class="sep">/</span>Recipes</p>
+    <div class="section-head left">
+      <h1 style="font-size:clamp(1.9rem,4.4vw,2.7rem)">The Recipe Box</h1>
       <p>69 transcribed recipes and 8 original cards, all in one place</p>
     </div>
 
-    <div class="toolbar">
-      <div class="search-row">
-        <div class="search-field">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
-          </svg>
-          <input id="search" type="search" placeholder="Search by name, ingredient or who gave it to us&hellip;"
-                 aria-label="Search recipes" autocomplete="off">
-        </div>
-        <span class="result-count" id="result-count">77 recipes</span>
-      </div>
-      <div class="chips" role="group" aria-label="Filter by category">
-        <button class="chip" data-cat="all" aria-pressed="true">All<span class="n">77</span></button><button class="chip" data-cat="candy" aria-pressed="false">Candy &amp; Confections<span class="n">7</span></button><button class="chip" data-cat="cookies" aria-pressed="false">Cookies &amp; Bars<span class="n">10</span></button><button class="chip" data-cat="desserts" aria-pressed="false">Desserts<span class="n">5</span></button><button class="chip" data-cat="cakes" aria-pressed="false">Cakes<span class="n">24</span></button><button class="chip" data-cat="mains" aria-pressed="false">Main Dishes<span class="n">7</span></button><button class="chip" data-cat="soups" aria-pressed="false">Soups<span class="n">3</span></button><button class="chip" data-cat="salads" aria-pressed="false">Salads &amp; Sides<span class="n">3</span></button><button class="chip" data-cat="snacks" aria-pressed="false">Snacks &amp; Dips<span class="n">7</span></button><button class="chip" data-cat="breads" aria-pressed="false">Breads &amp; Rolls<span class="n">3</span></button><button class="chip" data-cat="other" aria-pressed="false">Other Treasures<span class="n">8</span></button>
-      </div>
-    </div>
+    <nav class="tabs" aria-label="Recipe categories"><a class="tab tab-active" href="index.html" aria-current="page">All recipes<span class="tab-n">77</span></a><a class="tab" href="candy-and-confections.html">Candy &amp; Confections<span class="tab-n">7</span></a><a class="tab" href="cookies-and-bars.html">Cookies &amp; Bars<span class="tab-n">10</span></a><a class="tab" href="desserts.html">Desserts<span class="tab-n">5</span></a><a class="tab" href="cakes.html">Cakes<span class="tab-n">24</span></a><a class="tab" href="main-dishes.html">Main Dishes<span class="tab-n">7</span></a><a class="tab" href="soups.html">Soups<span class="tab-n">3</span></a><a class="tab" href="salads-and-sides.html">Salads &amp; Sides<span class="tab-n">3</span></a><a class="tab" href="snacks-and-dips.html">Snacks &amp; Dips<span class="tab-n">7</span></a><a class="tab" href="breads-and-rolls.html">Breads &amp; Rolls<span class="tab-n">3</span></a><a class="tab" href="unread-cards.html">Unread Cards<span class="tab-n">8</span></a></nav>
 
-    <div class="grid" id="recipe-grid"><a class="card" href="../recipes/1st-prize-cake.html"
+    <div class="box">
+      <div class="toolbar">
+        <div class="search-row">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+            </svg>
+            <input id="search" type="search" placeholder="Search by name, ingredient or who gave it to us&hellip;"
+                   aria-label="Search recipes" autocomplete="off">
+          </div>
+          <span class="result-count" id="result-count">77 recipes</span>
+        </div>
+      </div>
+
+      <div class="grid" id="recipe-grid"><a class="card" href="../recipes/1st-prize-cake.html"
    data-category="cakes" data-search="1st prize cake 1 box lemon cake mix 4 eggs 1/4 cup oil 1 can mandarin oranges (with juice) frosting: 1 large container cool whip, 1 small pkg instant pudding mix cake ingredients and place in 3 greased and floured cake tins (or a cake pan). bake 35 minutes at 350°f. frost with cool whip and pudding mixture.  ">
   <div class="card-photo"><img src="../assets/photos/thumbs/recipe-035.jpg" alt="Original handwritten card for 1st Prize Cake" loading="lazy" decoding="async"></div>
   <div class="card-body">
@@ -671,9 +672,10 @@
   </div>
 </a></div>
 
-    <div class="empty" id="empty-state" hidden>
-      <div class="big">Nothing in the box matches that</div>
-      <p>Try a shorter word, or clear the filters to see everything.</p>
+      <div class="empty" id="empty-state" hidden>
+        <div class="big">Nothing in the box matches that</div>
+        <p>Try a shorter word, or clear the search to see everything.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -689,7 +691,7 @@
       <h4>Browse</h4>
       <ul>
         <li><a href="../recipes/index.html">All recipes</a></li>
-        <li><a href="../recipes/index.html#cat=breads">Breads &amp; Rolls</a></li><li><a href="../recipes/index.html#cat=cakes">Cakes</a></li><li><a href="../recipes/index.html#cat=candy">Candy &amp; Confections</a></li><li><a href="../recipes/index.html#cat=cookies">Cookies &amp; Bars</a></li><li><a href="../recipes/index.html#cat=desserts">Desserts</a></li><li><a href="../recipes/index.html#cat=mains">Main Dishes</a></li>
+        <li><a href="../recipes/candy-and-confections.html">Candy &amp; Confections</a></li><li><a href="../recipes/cookies-and-bars.html">Cookies &amp; Bars</a></li><li><a href="../recipes/desserts.html">Desserts</a></li><li><a href="../recipes/cakes.html">Cakes</a></li><li><a href="../recipes/main-dishes.html">Main Dishes</a></li><li><a href="../recipes/soups.html">Soups</a></li>
       </ul>
     </div>
     <div>

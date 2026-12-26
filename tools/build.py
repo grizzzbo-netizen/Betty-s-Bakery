@@ -73,7 +73,35 @@ CAT_RULES = [
     ("breads",   "Breads & Rolls",      ["bread", "roll", "biscuit", "muffin"]),
 ]
 CAT_LABEL = {k: label for k, label, _ in CAT_RULES}
-CAT_LABEL["other"] = "Other Treasures"
+CAT_LABEL["other"] = "Unread Cards"
+
+# One real page per category, so every tab is a shareable link that works
+# with JavaScript switched off.
+CAT_SLUGS = {
+    "candy":    "candy-and-confections",
+    "cookies":  "cookies-and-bars",
+    "desserts": "desserts",
+    "cakes":    "cakes",
+    "mains":    "main-dishes",
+    "soups":    "soups",
+    "salads":   "salads-and-sides",
+    "snacks":   "snacks-and-dips",
+    "breads":   "breads-and-rolls",
+    "other":    "unread-cards",
+}
+
+CAT_BLURB = {
+    "cakes":    "Layer cakes, sheet cakes, and the ones that turned up at every birthday.",
+    "cookies":  "Drop cookies and bars — the tins that never quite made it home from a party.",
+    "candy":    "Caramels, fudge and toffee. The sweets that took all afternoon and a cold-water test.",
+    "desserts": "Puddings, cheesecakes and layered things that needed room in the fridge.",
+    "mains":    "Dinners that fed a house full of people, and usually the neighbours too.",
+    "soups":    "Big pots, made on purpose to last the week.",
+    "salads":   "The sides that went with everything else on the table.",
+    "snacks":   "Dips, cheese balls and things to put out the moment company arrived.",
+    "breads":   "Loaves, rolls and bread that rose twice before anybody ate it.",
+    "other":    "Cards whose handwriting has faded past reading. These need a person, not a scanner.",
+}
 
 
 def categorise(title):
@@ -164,16 +192,17 @@ def clean():
         os.path.join(ROOT, "recipes"),
         os.path.join(ROOT, "data"),
         os.path.join(ROOT, "assets", "photos"),
-        os.path.join(ROOT, "assets", "img"),
     ]
     for t in targets:
         if os.path.isdir(t):
             shutil.rmtree(t)
     for name in ["index.html", "about.html", "transcribe.html", "404.html",
-                 "sitemap.xml"]:
+                 "sitemap.xml", os.path.join("assets", "img", "favicon.svg")]:
         p = os.path.join(ROOT, name)
         if os.path.exists(p):
             os.remove(p)
+    # assets/img/grandma-cartoon.png is a commissioned illustration, not
+    # generated output, so it is deliberately left alone.
 
 
 # --------------------------------------------------------------------------
@@ -232,9 +261,9 @@ def header(depth, current=""):
 
 def footer(depth):
     p = "../" * depth
-    cats = sorted({r["category"] for r in RECIPES if r["category"] != "other"})
+    cats = [c for c in ordered_cats(cat_counts_map()) if c != "other"]
     cat_links = "".join(
-        f'<li><a href="{p}recipes/index.html#cat={c}">{esc(CAT_LABEL[c])}</a></li>'
+        f'<li><a href="{p}recipes/{CAT_SLUGS[c]}.html">{esc(CAT_LABEL[c])}</a></li>'
         for c in cats[:6])
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
@@ -278,6 +307,41 @@ def page(title, body, depth, current="", description=None):
 
 def ornament():
     return '<div class="ornament" aria-hidden="true"><span>&#10022;</span></div>'
+
+
+def cat_counts_map():
+    counts = {}
+    for r in RECIPES:
+        counts[r["category"]] = counts.get(r["category"], 0) + 1
+    return counts
+
+
+def ordered_cats(counts):
+    """Categories in a sensible kitchen order, skipping any that are empty."""
+    order = [k for k, _, _ in CAT_RULES] + ["other"]
+    return [c for c in order if c in counts]
+
+
+def tab_bar(active="all"):
+    """Recipe-box divider tabs.
+
+    Each tab links to a real page rather than filtering in place, so the link
+    can be bookmarked, shared with a sibling, and works with no JavaScript.
+    Must be called from a page inside recipes/.
+    """
+    counts = cat_counts_map()
+    items = [("all", "All recipes", "index.html", len(RECIPES))]
+    for c in ordered_cats(counts):
+        items.append((c, CAT_LABEL[c], CAT_SLUGS[c] + ".html", counts[c]))
+
+    out = []
+    for key, label, href, n in items:
+        cls = "tab tab-active" if key == active else "tab"
+        cur = ' aria-current="page"' if key == active else ""
+        out.append(f'<a class="{cls}" href="{href}"{cur}>{esc(label)}'
+                   f'<span class="tab-n">{n}</span></a>')
+    return ('<nav class="tabs" aria-label="Recipe categories">'
+            + "".join(out) + "</nav>")
 
 
 # --------------------------------------------------------------------------
@@ -434,8 +498,8 @@ def build_home():
     cat_order = [c for c in cat_order if c in cat_counts]
 
     cat_cards = "".join(
-        f"""<a class="card" href="recipes/index.html#cat={c}" style="text-decoration:none">
-  <div class="card-body" style="padding:1.5rem 1.25rem">
+        f"""<a class="card" href="recipes/{CAT_SLUGS[c]}.html" style="text-decoration:none">
+  <div class="card-body" style="padding:1.6rem 1.35rem 1.4rem">
     <h3 class="card-title">{esc(CAT_LABEL[c])}</h3>
     <div class="card-meta"><span>{cat_counts[c]} recipe{'s' if cat_counts[c] != 1 else ''}</span></div>
     <div class="card-foot"><span>Browse</span><span class="arrow">&rarr;</span></div>
@@ -534,50 +598,39 @@ def build_home():
 def build_index():
     readable = [r for r in RECIPES if not r["unreadable"]]
     unread = [r for r in RECIPES if r["unreadable"]]
-
-    cat_counts = {}
-    for r in RECIPES:
-        cat_counts[r["category"]] = cat_counts.get(r["category"], 0) + 1
-    cat_order = [k for k, _, _ in CAT_RULES] + ["other"]
-    cat_order = [c for c in cat_order if c in cat_counts]
-
-    chips = ['<button class="chip" data-cat="all" aria-pressed="true">'
-             f'All<span class="n">{len(RECIPES)}</span></button>']
-    for c in cat_order:
-        chips.append(f'<button class="chip" data-cat="{c}" aria-pressed="false">'
-                     f'{esc(CAT_LABEL[c])}<span class="n">{cat_counts[c]}</span></button>')
-
     cards = "".join(recipe_card(r, 1) for r in readable + unread)
 
     body = f"""
 <section class="section" style="padding-bottom:1rem">
   <div class="wrap">
-    <div class="section-head" style="margin-bottom:1.5rem">
-      <h1 style="font-size:clamp(2rem,4.5vw,2.9rem)">The Recipe Box</h1>
+    <p class="crumbs"><a href="../index.html">Home</a><span class="sep">/</span>Recipes</p>
+    <div class="section-head left">
+      <h1 style="font-size:clamp(1.9rem,4.4vw,2.7rem)">The Recipe Box</h1>
       <p>{len(readable)} transcribed recipes and {len(unread)} original cards, all in one place</p>
     </div>
 
-    <div class="toolbar">
-      <div class="search-row">
-        <div class="search-field">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
-          </svg>
-          <input id="search" type="search" placeholder="Search by name, ingredient or who gave it to us&hellip;"
-                 aria-label="Search recipes" autocomplete="off">
+    {tab_bar("all")}
+
+    <div class="box">
+      <div class="toolbar">
+        <div class="search-row">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+            </svg>
+            <input id="search" type="search" placeholder="Search by name, ingredient or who gave it to us&hellip;"
+                   aria-label="Search recipes" autocomplete="off">
+          </div>
+          <span class="result-count" id="result-count">{len(RECIPES)} recipes</span>
         </div>
-        <span class="result-count" id="result-count">{len(RECIPES)} recipes</span>
       </div>
-      <div class="chips" role="group" aria-label="Filter by category">
-        {''.join(chips)}
+
+      <div class="grid" id="recipe-grid">{cards}</div>
+
+      <div class="empty" id="empty-state" hidden>
+        <div class="big">Nothing in the box matches that</div>
+        <p>Try a shorter word, or clear the search to see everything.</p>
       </div>
-    </div>
-
-    <div class="grid" id="recipe-grid">{cards}</div>
-
-    <div class="empty" id="empty-state" hidden>
-      <div class="big">Nothing in the box matches that</div>
-      <p>Try a shorter word, or clear the filters to see everything.</p>
     </div>
   </div>
 </section>
@@ -586,6 +639,48 @@ def build_index():
           page("The Recipe Box", body, 1, "recipes/index.html",
                "Browse every recipe in Betty's Bakery \u2013 cakes, cookies, candies, "
                "mains, soups, salads and the original handwritten cards."))
+
+
+def build_category(key):
+    """One page per category, reached from the tab bar."""
+    label = CAT_LABEL[key]
+    blurb = CAT_BLURB.get(key, "")
+
+    if key == "other":
+        items = [r for r in RECIPES if r["unreadable"]]
+    else:
+        items = [r for r in RECIPES
+                 if r["category"] == key and not r["unreadable"]]
+
+    cards = "".join(recipe_card(r, 1) for r in items)
+    plural = "s" if len(items) != 1 else ""
+
+    body = f"""
+<section class="section" style="padding-bottom:1rem">
+  <div class="wrap">
+    <p class="crumbs">
+      <a href="../index.html">Home</a><span class="sep">/</span>
+      <a href="index.html">Recipes</a><span class="sep">/</span>{esc(label)}
+    </p>
+    <div class="section-head left">
+      <h1 style="font-size:clamp(1.9rem,4.4vw,2.7rem)">{esc(label)}</h1>
+      <p>{esc(blurb)}</p>
+    </div>
+
+    {tab_bar(key)}
+
+    <div class="box">
+      <p class="result-count" style="margin:0 0 1.35rem">
+        {len(items)} recipe{plural}
+      </p>
+      <div class="grid">{cards}</div>
+    </div>
+  </div>
+</section>
+"""
+    write(os.path.join(ROOT, "recipes", CAT_SLUGS[key] + ".html"),
+          page(f'{label} \u2013 {SITE["title"]}', body, 1, "",
+               f'{label} from {SITE["title"]}, a family cookbook. {blurb}'))
 
 
 def build_recipe(r, idx):
@@ -679,7 +774,7 @@ def build_recipe(r, idx):
     <p class="crumbs">
       <a href="{p}index.html">Home</a><span class="sep">/</span>
       <a href="{p}recipes/index.html">Recipes</a><span class="sep">/</span>
-      <a href="{p}recipes/index.html#cat={r['category']}">{esc(r['category_label'])}</a>
+      <a href="{CAT_SLUGS[r['category']]}.html">{esc(r['category_label'])}</a>
     </p>
     <h1 class="recipe-title">{esc(r['title'])}</h1>
     <div class="recipe-meta">{meta}</div>
@@ -883,6 +978,7 @@ def build_sitemap():
     if not base:
         return
     urls = ["", "recipes/index.html", "about.html", "transcribe.html"]
+    urls += ["recipes/%s.html" % CAT_SLUGS[c] for c in ordered_cats(cat_counts_map())]
     urls += ["recipes/%s.html" % r["slug"] for r in RECIPES]
     today = date.today().isoformat()
     entries = "".join(
@@ -929,6 +1025,8 @@ def main():
     print("  writing pages...")
     build_home()
     build_index()
+    for c in ordered_cats(cat_counts_map()):
+        build_category(c)
     for i, r in enumerate(RECIPES):
         build_recipe(r, i)
     build_about()
