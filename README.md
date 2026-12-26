@@ -43,6 +43,42 @@ python3 -m http.server 8000
 
 ---
 
+## Installing it on a phone
+
+The site is a **progressive web app**. Once it is live, the family can put it on
+a home screen and it opens full screen like any other app — no browser bars, and
+the recipes keep working with no signal.
+
+**iPhone / iPad** — open the site in Safari, tap **Share**, scroll down and tap
+**Add to Home Screen**. The site shows this hint by itself the first time it is
+opened on iOS.
+
+**Android** — open the site in Chrome and tap **Install** in the banner that
+appears, or use the three-dot menu → **Add to Home screen**.
+
+Once installed, long-pressing the icon offers shortcuts straight to *All
+recipes*, *Cakes* and *Help us read the cards*.
+
+### How it works
+
+| File | What it does |
+| --- | --- |
+| `manifest.webmanifest` | Name, icons, colours and the home-screen shortcuts |
+| `sw.js` | Service worker: caches the site so it opens offline |
+| `assets/img/icon-*.png` | App icons at every size Android and iOS want |
+| `tools/make_icons.py` | Regenerates all the icons from `favicon.svg` |
+
+The service worker keeps HTML **network-first**, so a new recipe shows up on the
+next visit, while images and fonts are **cache-first** so repeat visits are
+instant. Bumping `VERSION` at the top of `sw.js` forces every device to drop its
+old cache.
+
+> The worker only registers over HTTPS (which GitHub Pages provides) or on
+> `localhost`. Opening `index.html` straight off the disk gives you the full site
+> but no offline caching — that is expected.
+
+---
+
 ## Putting it on GitHub
 
 The repository is already initialised with the full history. You just need to create

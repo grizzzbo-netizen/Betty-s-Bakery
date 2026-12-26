@@ -217,21 +217,42 @@ NAV = [("index.html", "Home"),
 def head(title, depth, description=None, extra_css=""):
     p = "../" * depth
     desc = description or SITE["description"]
+    # Only the home page gets a canonical URL; a wrong one is worse than none.
+    canon = (SITE["url"].rstrip("/") + "/") if (SITE["url"] and depth == 0) else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="theme-color" content="#f7f0e1">
+{f'<link rel="canonical" href="{esc(canon)}">' if canon else ''}
+
+<!-- Installable app: iOS -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="{esc(SITE["title"])}">
+<meta name="format-detection" content="telephone=no">
+<!-- Installable app: Android / Chrome -->
+<meta name="theme-color" content="#f7f0e1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2f2620" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="{p}manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="{p}assets/img/apple-touch-icon.png">
+<link rel="icon" href="{p}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="{p}assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="{p}assets/img/icon-192.png">
+<link rel="mask-icon" href="{p}assets/img/favicon.svg" color="#a8542f">
+
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
-<link rel="icon" href="{p}assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="{esc(SITE["title"])}">
+{f'<meta property="og:image" content="{esc(SITE["url"].rstrip("/"))}/assets/img/grandma-cartoon.jpg">' if SITE["url"] else ''}
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Outfit:wght@300..700&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500;600&display=swap">
 <link rel="stylesheet" href="{p}assets/css/style.css">{extra_css}
 </head>
 <body>
@@ -521,6 +542,7 @@ def build_home():
 
     body = f"""
 <section class="hero">
+  <div class="hero-art" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
@@ -538,8 +560,7 @@ def build_home():
   </div>
 </section>
 
-<span class="scallop" aria-hidden="true"></span>
-<section class="section band-gold" style="padding-top:2.5rem">
+<section class="section band-gold" style="padding-top:2.25rem">
   <div class="wrap">
     <div class="stats">
       <div class="stat"><span class="stat-num">{len(readable)}</span><span class="stat-label">Recipes transcribed</span></div>
@@ -562,7 +583,6 @@ def build_home():
   </div>
 </section>
 
-<span class="scallop scallop-avocado" aria-hidden="true"></span>
 <section class="section band-avocado">
   <div class="wrap">
     <div class="section-head">
@@ -572,7 +592,6 @@ def build_home():
     <div class="grid">{cat_cards}</div>
   </div>
 </section>
-<span class="scallop" aria-hidden="true"></span>
 
 <section class="section">
   <div class="wrap">

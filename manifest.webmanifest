@@ -1,0 +1,52 @@
+{
+  "name": "Betty's Bakery \u2013 A Family Cookbook",
+  "short_name": "Betty's Bakery",
+  "description": "The treasured recipes of Betty Workman, collected from her handwritten cards and kept alive for the whole family.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f0e1",
+  "theme_color": "#f7f0e1",
+  "categories": ["food", "lifestyle"],
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "All recipes",
+      "short_name": "Recipes",
+      "url": "recipes/index.html"
+    },
+    {
+      "name": "Cakes",
+      "short_name": "Cakes",
+      "url": "recipes/cakes.html"
+    },
+    {
+      "name": "Help us read the cards",
+      "short_name": "Help read",
+      "url": "transcribe.html"
+    }
+  ]
+}
