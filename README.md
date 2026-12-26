@@ -36,7 +36,7 @@ You don't need anything installed — just open `index.html` in a browser.
 If you'd rather serve it (so the URLs behave exactly like they will on GitHub):
 
 ```bash
-cd betty-cookbook
+cd Betty-s-Bakery
 python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
