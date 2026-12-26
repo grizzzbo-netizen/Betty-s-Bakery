@@ -185,6 +185,55 @@ dictionary at the top of `tools/build.py`.
 
 ---
 
+## Testing it before you push
+
+Two scripts drive a real headless Chromium against a local copy of the site.
+They catch things a rebuild cannot: a page that scrolls sideways on a phone, a
+button too small for a thumb, a service worker that never activates.
+
+```bash
+python3 -m http.server 8000        # in one terminal, from the site root
+python3 tools/test_responsive.py   # in another
+python3 tools/test_pwa.py
+```
+
+They need [Playwright](https://playwright.dev/python/) with Chromium:
+
+```bash
+pip install playwright
+python3 -m playwright install chromium
+```
+
+**`tools/test_responsive.py`** checks six pages at four viewports — 390×844 and
+360×740 phones, an 820×1180 tablet, and a 1440×900 desktop — for horizontal
+overflow, tap targets under 44px, body text under 15px, and cards that have
+stopped being square.
+
+**`tools/test_pwa.py`** checks the manifest against the installability criteria,
+confirms the service worker activates and caches the book, then **switches the
+network off and actually navigates** to the home page and a recipe. That last
+part is the one that matters: it proves the family can cook with no signal.
+
+---
+
+## Two things worth knowing
+
+**Ingredients.** The Doc was transcribed as one flat run of lines per card, with
+quantities and method mixed together. Cards are written ingredients-first, so
+`split_ingredients()` in `tools/build.py` lifts the leading run of quantity lines
+into a real checklist and leaves the rest as Method. 59 of the 69 readable
+recipes get a working tick-off list; the other 10 are left exactly as
+transcribed. Nothing is reworded and the original card photo sits under every
+recipe. If a card is split wrongly, correct it in `data/recipes.json` by hand —
+an explicit `ingredients` list always wins over the split.
+
+**The service worker.** `sw.js` is generated, not written by hand. Its version
+is a hash of everything it will serve, so a device drops its old cache exactly
+when the cookbook changes and not before. Card photographs are cached the first
+time they are looked at rather than up front, which keeps the install small.
+
+---
+
 ## A note on privacy
 
 The repository and the site are **public**: anyone with the link can read the
